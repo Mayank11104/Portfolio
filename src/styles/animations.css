@@ -1,0 +1,275 @@
+/* src/styles/animations.css */
+
+/* ─────────────────────────────────────────────────────────────────────────── */
+/* All animations wrapped in prefers-reduced-motion                           */
+/* ─────────────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ─── Keyframes ──────────────────────────────────────────────────────────── */
+
+  @keyframes grid-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes clip-wipe {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0% 0 0); }
+  }
+
+  @keyframes underline-grow {
+    from { width: 0; }
+    to   { width: 48px; }
+  }
+
+  @keyframes pod-heartbeat {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+  }
+
+  @keyframes pod-pending {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(0.5); }
+  }
+
+  @keyframes border-draw {
+    from { clip-path: inset(0 0 100% 0); }
+    to   { clip-path: inset(0 0 0% 0); }
+  }
+
+  @keyframes chevron-bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(6px); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ─── Hero load sequence ────────────────────────────────────────────────── */
+
+  .hero-grid {
+    animation: grid-fade-in 400ms ease-out both;
+  }
+
+  .hero-role-label {
+    animation: fade-up 400ms ease-out 200ms both;
+  }
+
+  .hero-name {
+    animation: clip-wipe 700ms cubic-bezier(0.4, 0, 0.2, 1) 400ms both;
+  }
+
+  .hero-underline {
+    animation: underline-grow 300ms ease-out 600ms both;
+  }
+
+  .hero-tagline {
+    animation: fade-up 400ms ease-out 800ms both;
+  }
+
+  .hero-status {
+    animation: fade-up 300ms ease-out 1000ms both;
+  }
+
+  .hero-cta-1 {
+    animation: fade-up 400ms ease-out 1200ms both;
+  }
+
+  .hero-cta-2 {
+    animation: fade-up 400ms ease-out 1300ms both;
+  }
+
+  .hero-stats {
+    animation: fade-up 400ms ease-out 1400ms both;
+  }
+
+  .hero-scroll-indicator {
+    animation: fade-up 300ms ease-out 1600ms both;
+  }
+
+  /* ─── Scroll reveal ─────────────────────────────────────────────────────── */
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 500ms ease-out, transform 500ms ease-out;
+  }
+
+  .reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-group {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 500ms ease-out, transform 500ms ease-out;
+  }
+
+  .reveal-group.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-group > *:nth-child(1) { transition-delay: 0ms; }
+  .reveal-group > *:nth-child(2) { transition-delay: 80ms; }
+  .reveal-group > *:nth-child(3) { transition-delay: 160ms; }
+  .reveal-group > *:nth-child(4) { transition-delay: 240ms; }
+  .reveal-group > *:nth-child(5) { transition-delay: 320ms; }
+  .reveal-group > *:nth-child(6) { transition-delay: 400ms; }
+  .reveal-group > *:nth-child(7) { transition-delay: 480ms; }
+
+  /* ─── Section heading wipe ──────────────────────────────────────────────── */
+
+  .heading-wipe {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 600ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .heading-wipe.revealed {
+    clip-path: inset(0 0% 0 0);
+  }
+
+  /* ─── Pipeline stage stagger ────────────────────────────────────────────── */
+
+  .pipeline-stage {
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 300ms ease-out, transform 300ms ease-out;
+  }
+
+  .pipeline-stage.revealed {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .pipeline-stage:nth-child(1) { transition-delay: 0ms; }
+  .pipeline-stage:nth-child(2) { transition-delay: 80ms; }
+  .pipeline-stage:nth-child(3) { transition-delay: 160ms; }
+  .pipeline-stage:nth-child(4) { transition-delay: 240ms; }
+  .pipeline-stage:nth-child(5) { transition-delay: 320ms; }
+  .pipeline-stage:nth-child(6) { transition-delay: 400ms; }
+
+  /* ─── Pod status ────────────────────────────────────────────────────────── */
+
+  .pod-dot-running {
+    animation: pod-heartbeat 1.8s ease-in-out infinite;
+  }
+
+  .pod-dot-pending {
+    animation: pod-pending 1.2s ease-in-out infinite;
+  }
+
+  /* ─── Cert border draw ──────────────────────────────────────────────────── */
+
+  .cert-border {
+    clip-path: inset(0 0 100% 0);
+    transition: none;
+  }
+
+  .cert-border.revealed {
+    animation: border-draw 500ms ease-out forwards;
+  }
+
+  /* ─── Nav scrolled backdrop ─────────────────────────────────────────────── */
+
+  .nav-scrolled {
+    background: rgba(15, 17, 23, 0.88) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid var(--color-border) !important;
+    transition: background 300ms ease-out, border-color 300ms ease-out !important;
+  }
+
+  html.light .nav-scrolled {
+    background: rgba(247, 245, 241, 0.88) !important;
+  }
+
+  /* ─── Chevron scroll indicator ──────────────────────────────────────────── */
+
+  .scroll-chevron {
+    animation: chevron-bounce 2s ease-in-out infinite;
+  }
+
+  /* ─── Nav link underline ────────────────────────────────────────────────── */
+
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-accent);
+    transition: width 200ms ease-out;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  /* ─── Card hover lift ───────────────────────────────────────────────────── */
+
+  .project-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(232, 112, 10, 0.3);
+    box-shadow: var(--shadow-lg), var(--shadow-accent);
+    transition: transform 220ms ease-out, border-color 220ms ease-out, box-shadow 220ms ease-out;
+  }
+
+  /* ─── Button shimmer ────────────────────────────────────────────────────── */
+
+  .btn-primary {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(100%);
+    transition: transform 200ms ease-out;
+  }
+
+  .btn-primary:hover::before {
+    transform: translateY(0);
+  }
+
+}
+
+/* ─── Reduced motion fallbacks ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-group,
+  .heading-wipe,
+  .pipeline-stage {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+
+  .cert-border {
+    clip-path: none;
+    animation: none;
+  }
+}

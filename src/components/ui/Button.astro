@@ -1,0 +1,99 @@
+---
+// src/components/ui/Button.astro
+export interface Props {
+  variant?: 'primary' | 'secondary';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  id?: string;
+  class?: string;
+  target?: string;
+  rel?: string;
+  download?: boolean | string;
+}
+
+const {
+  variant = 'primary',
+  href,
+  type = 'button',
+  id,
+  class: extraClass,
+  target,
+  rel,
+  download,
+} = Astro.props;
+
+const Tag = href ? 'a' : 'button';
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      id={id}
+      class:list={['btn', `btn-${variant}`, extraClass]}
+      target={target}
+      rel={rel}
+      download={download}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button
+      type={type}
+      id={id}
+      class:list={['btn', `btn-${variant}`, extraClass]}
+    >
+      <slot />
+    </button>
+  )
+}
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Geist', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+      background var(--transition-fast), border-color var(--transition-fast);
+    text-decoration: none;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  /* ── Primary ── */
+  .btn-primary {
+    background: var(--color-accent);
+    color: #fff;
+    border-color: var(--color-accent);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 20px rgba(232, 112, 10, 0.35);
+  }
+
+  /* ── Secondary / Outlined ── */
+  .btn-secondary {
+    background: transparent;
+    color: var(--color-text-primary);
+    border-color: var(--color-border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
+  }
+</style>

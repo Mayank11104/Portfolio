@@ -1,0 +1,88 @@
+---
+// src/components/sections/Projects.astro
+import ProjectCard from '../ui/ProjectCard.astro';
+import { projects } from '../../data/projects';
+
+const featured = projects.find((p) => p.featured);
+const rest = projects.filter((p) => !p.featured);
+---
+
+<section class="section projects" id="projects" aria-labelledby="projects-heading">
+  <div class="container">
+    <header class="section-header reveal">
+      <span class="section-label">git log --oneline</span>
+      <h2 class="section-title heading-wipe" id="projects-heading">Projects</h2>
+      <p class="section-subtitle">
+        Things I've built and shipped — pipelines, clusters, and cloud setups.
+      </p>
+    </header>
+
+    <!-- Featured project -->
+    {
+      featured && (
+        <div class="projects__featured">
+          <ProjectCard
+            title={featured.title}
+            description={featured.description}
+            tags={featured.tags}
+            github={featured.github}
+            live={featured.live}
+            featured={true}
+            pipelineStages={featured.pipelineStages}
+            activeStage={featured.activeStage}
+          />
+        </div>
+      )
+    }
+
+    <!-- Grid: remaining projects -->
+    {
+      rest.length > 0 && (
+        <ul class="projects__grid reveal-group" role="list" aria-label="Other projects">
+          {rest.map((project) => (
+            <li>
+              <ProjectCard
+                title={project.title}
+                description={project.description}
+                tags={project.tags}
+                github={project.github}
+                live={project.live}
+                featured={false}
+                pipelineStages={project.pipelineStages}
+                activeStage={project.activeStage}
+              />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .projects__featured {
+    margin-bottom: var(--space-8);
+  }
+
+  .projects__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: var(--space-6);
+    list-style: none;
+    padding: 0;
+  }
+
+  .projects__grid li {
+    display: flex;
+  }
+
+  .projects__grid li > :global(.project-card) {
+    flex: 1;
+  }
+
+  @media (max-width: 720px) {
+    .projects__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

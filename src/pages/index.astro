@@ -1,0 +1,55 @@
+---
+// src/pages/index.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/layout/Nav.astro';
+import Footer from '../components/layout/Footer.astro';
+import Hero from '../components/sections/Hero.astro';
+import About from '../components/sections/About.astro';
+import Skills from '../components/sections/Skills.astro';
+import Projects from '../components/sections/Projects.astro';
+import Certifications from '../components/sections/Certifications.astro';
+import Timeline from '../components/sections/Timeline.astro';
+import Contact from '../components/sections/Contact.astro';
+---
+
+<BaseLayout
+  title="Mayank Chaudhari — Cloud & DevOps Engineer"
+  description="Portfolio of Mayank Chaudhari, a Cloud & DevOps engineering student (2027 batch, AWS Certified Cloud Practitioner). I build CI/CD pipelines, Kubernetes clusters, and cloud infrastructure."
+>
+  <!-- 1. Sticky Navigation -->
+  <Nav />
+
+  <!-- 2. Main content -->
+  <main id="main-content" tabindex="-1">
+    <!-- 3. Hero -->
+    <Hero />
+
+    <!-- 4. About -->
+    <About />
+
+    <!-- 5. Skills -->
+    <Skills />
+
+    <!-- 6. Projects -->
+    <Projects />
+
+    <!-- 7. Certifications -->
+    <Certifications />
+
+    <!-- 8. Timeline -->
+    <Timeline />
+
+    <!-- 9. Contact -->
+    <Contact />
+  </main>
+
+  <!-- 10. Footer -->
+  <Footer />
+</BaseLayout>
+
+<script>
+  import { initObserver } from '../scripts/observer';
+  document.addEventListener('DOMContentLoaded', () => {
+    initObserver();
+  });
+</script>

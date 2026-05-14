@@ -1,0 +1,588 @@
+---
+// src/components/sections/Hero.astro
+import Button from '../ui/Button.astro';
+import PodBadge from '../ui/PodBadge.astro';
+---
+
+<section class="hero" id="hero" aria-label="Introduction">
+  <!-- Grid background -->
+  <div class="hero-grid" aria-hidden="true"></div>
+
+  <!-- Radial glow -->
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="container hero__layout">
+
+    <!-- ── LEFT: Text content ─────────────────────────────── -->
+    <div class="hero__content">
+      <!-- Role label -->
+      <p class="hero-role-label label">
+        Cloud &amp; DevOps Engineering · 2027 Batch
+      </p>
+
+      <!-- Name with clip-path wipe animation -->
+      <h1 class="hero-name" id="hero-heading">
+        Mayank<br />Chaudhari
+      </h1>
+
+      <!-- Amber underline -->
+      <span class="hero-underline accent-line" aria-hidden="true"></span>
+
+      <!-- Tagline -->
+      <p class="hero-tagline">
+        I treat infrastructure like code —<br />
+        version-controlled, automated, production-ready.
+      </p>
+
+      <!-- Status badge -->
+      <div class="hero-status">
+        <PodBadge status="running" label="Open to internships · 2027 batch" />
+      </div>
+
+      <!-- CTA row -->
+      <div class="hero-ctas" role="group" aria-label="Call to action">
+        <Button href="#projects" variant="primary" class="hero-cta-1" id="hero-cta-projects">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M4 5h6M4 8h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          View Projects
+        </Button>
+        <Button href="/Mayank_Chaudhari_Resume.pdf" variant="secondary" class="hero-cta-2" id="hero-cta-resume" download>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M7 2v7M4 7l3 3 3-3M2 12h10"
+                  stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Download Resume
+        </Button>
+      </div>
+
+      <!-- Stats counters -->
+      <div class="hero-stats" aria-label="Portfolio statistics">
+        <div class="hero-stat">
+          <span class="hero-stat__value mono" data-counter="12" data-suffix="+">0+</span>
+          <span class="hero-stat__label label">Projects</span>
+        </div>
+        <div class="hero-stat__divider" aria-hidden="true"></div>
+        <div class="hero-stat">
+          <span class="hero-stat__value mono" data-counter="15" data-suffix="+">0+</span>
+          <span class="hero-stat__label label">Tools Mastered</span>
+        </div>
+        <div class="hero-stat__divider" aria-hidden="true"></div>
+        <div class="hero-stat">
+          <span class="hero-stat__value mono" data-counter="1">0</span>
+          <span class="hero-stat__label label">Certification</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RIGHT: Photo frame ─────────────────────────────── -->
+    <div class="hero__photo-side hero-status" aria-hidden="false">
+      <div class="photo-wrapper">
+
+        <!-- Ambient pulsing glow -->
+        <div class="photo-glow" aria-hidden="true"></div>
+
+        <!-- Orbit ring 1 — clockwise slow -->
+        <div class="photo-orbit photo-orbit--1" aria-hidden="true"></div>
+
+        <!-- Orbit ring 2 — counter-clockwise faster -->
+        <div class="photo-orbit photo-orbit--2" aria-hidden="true"></div>
+
+        <!-- Decorative ring — stays fixed on hover, breathing glow -->
+        <div class="photo-ring" aria-hidden="true"></div>
+
+        <!-- Clip container — image peeks above ring -->
+        <div class="photo-clip">
+          <img
+            src="/images/profileimage.jpeg"
+            alt="Mayank Chaudhari — Cloud & DevOps Engineer"
+            class="photo-img"
+            width="420"
+            height="420"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <!-- Floating badge -->
+        <div class="photo-badge" aria-label="AWS Certified Cloud Practitioner">
+          <span class="photo-badge__dot" aria-hidden="true"></span>
+          <span class="photo-badge__text mono">AWS Certified</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero-scroll-indicator" aria-hidden="true">
+    <span class="hero-scroll-label label">Scroll</span>
+    <svg class="scroll-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</section>
+
+<style>
+  /* ─── Section shell ──────────────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding-top: 64px;
+  }
+
+  /* ── Grid bg ── */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+
+  /* ── Ambient radial glow (left side) ── */
+  .hero-glow {
+    position: absolute;
+    top: 10%;
+    left: -15%;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(232, 112, 10, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ─── Two-column layout ──────────────────────────────────────────────────── */
+  .hero__layout {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: clamp(40px, 6vw, 100px);
+    padding-block: var(--space-20);
+    width: 100%;
+  }
+
+  /* ─── Left: text ─────────────────────────────────────────────────────────── */
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .hero-role-label {
+    color: var(--color-accent);
+    margin-bottom: var(--space-4);
+    font-size: var(--font-label);
+  }
+
+  .hero-name {
+    font-family: 'Fraunces', serif;
+    font-size: var(--font-hero);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--color-text-primary);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 0;
+  }
+
+  .hero-underline {
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-tagline {
+    font-size: clamp(15px, 1.8vw, 19px);
+    color: var(--color-text-secondary);
+    line-height: 1.65;
+    max-width: 480px;
+    margin: 0 0 var(--space-6) 0;
+  }
+
+  .hero-status {
+    margin-bottom: var(--space-8);
+  }
+
+  .hero-ctas {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-12);
+  }
+
+  /* ── Stats ── */
+  .hero-stats {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hero-stat__value {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(26px, 3.5vw, 38px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--color-text-primary);
+    line-height: 1;
+  }
+
+  .hero-stat__label {
+    color: var(--color-text-muted);
+  }
+
+  .hero-stat__divider {
+    width: 1px;
+    height: 38px;
+    background: var(--color-border);
+    flex-shrink: 0;
+  }
+
+  /* ─── Right: Photo side ──────────────────────────────────────────────────── */
+  .hero__photo-side {
+  /*
+  ─── PHOTO FRAME GEOMETRY (updated) ──────────────────────────────────────────
+
+    PEEK    = 50px   → image top arc extends 50px above ring
+    RING    = 420px  → decorative amber border circle (top: 50px)
+    CLIP    = 420px  → overflow:hidden circle (top: 0)
+    WRAPPER = 500px wide × 530px tall
+
+    Ring center Y from wrapper top = 50 + 210 = 260px
+    Orbit-1 (500px): top = 260-250 = 10px, left = 50%-250px
+    Orbit-2 (468px): top = 260-234 = 26px, left = 50%-234px
+
+  ─────────────────────────────────────────────────────────────────────────── */
+
+  .hero__photo-side {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0 !important;
+  }
+
+  /* ── Wrapper floats slowly ── */
+  .photo-wrapper {
+    position: relative;
+    width: 500px;
+    height: 530px;
+    flex-shrink: 0;
+    overflow: visible;
+    animation: photo-float 7s ease-in-out infinite;
+  }
+
+  @keyframes photo-float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-10px); }
+  }
+
+  /* ── Pulsing amber glow aura ── */
+  .photo-glow {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(
+      circle,
+      rgba(232, 112, 10, 0.18) 0%,
+      rgba(232, 112, 10, 0.06) 40%,
+      transparent 70%
+    );
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: glow-breathe 4s ease-in-out infinite;
+  }
+
+  @keyframes glow-breathe {
+    0%, 100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+    50%       { opacity: 1;   transform: translateX(-50%) scale(1.08); }
+  }
+
+  /* ── Orbit ring 1 — clockwise 22s ── */
+  .photo-orbit {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .photo-orbit--1 {
+    width: 500px;
+    height: 500px;
+    top: 10px;                /* ring_center(260) - orbit_r(250) */
+    left: calc(50% - 250px);
+    border: 1px dashed rgba(232, 112, 10, 0.22);
+    z-index: 1;
+    animation: orbit-cw 22s linear infinite;
+  }
+
+  /* ── Orbit ring 2 — counter-clockwise 14s, tighter spacing ── */
+  .photo-orbit--2 {
+    width: 468px;
+    height: 468px;
+    top: 26px;                /* ring_center(260) - orbit_r(234) */
+    left: calc(50% - 234px);
+    border: 1px solid rgba(232, 112, 10, 0.08);
+    /* dot on orbit 2 via box-shadow to look like a satellite */
+    box-shadow: 234px 0 0 2px rgba(232, 112, 10, 0.5);
+    z-index: 1;
+    animation: orbit-ccw 14s linear infinite;
+  }
+
+  @keyframes orbit-cw  { to { transform: rotate(360deg); } }
+  @keyframes orbit-ccw { to { transform: rotate(-360deg); } }
+
+  /*
+  ── Decorative ring ──
+  z-index: 2 → sits below clip but above orbit/glow.
+  Has a spinning conic arc via ::before pseudo-element.
+  Breathes with a pulsing box-shadow aura.
+  */
+  .photo-ring {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    border: 2.5px solid var(--color-accent);
+    pointer-events: none;
+    z-index: 2;
+    animation: ring-breathe 3.5s ease-in-out infinite;
+    /* Conic sweep arc sits on ::before */
+  }
+
+  /* Spinning conic arc on top of the solid ring */
+  .photo-ring::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0%,
+      transparent 60%,
+      rgba(232, 112, 10, 0.65) 78%,
+      rgba(255, 180, 80, 0.9)  88%,
+      rgba(232, 112, 10, 0.65) 94%,
+      transparent 100%
+    );
+    animation: ring-sweep-cw 4s linear infinite;
+    /* Mask to only show the arc at the ring edge */
+    -webkit-mask: radial-gradient(circle, transparent 200px, black 202px, black 213px, transparent 215px);
+    mask: radial-gradient(circle, transparent 200px, black 202px, black 213px, transparent 215px);
+  }
+
+  @keyframes ring-sweep-cw { to { transform: rotate(360deg); } }
+
+  @keyframes ring-breathe {
+    0%, 100% {
+      box-shadow:
+        0 0 20px rgba(232, 112, 10, 0.2),
+        0 0 0 1px rgba(232, 112, 10, 0.08);
+    }
+    50% {
+      box-shadow:
+        0 0 40px rgba(232, 112, 10, 0.38),
+        0 0 0 1px rgba(232, 112, 10, 0.16),
+        0 0 80px rgba(232, 112, 10, 0.12);
+    }
+  }
+
+  /* Stronger glow on hover */
+  .photo-wrapper:hover .photo-ring {
+    animation: none;
+    border-color: rgba(232, 112, 10, 0.95);
+    box-shadow:
+      0 0 0 6px rgba(232, 112, 10, 0.14),
+      0 0 50px rgba(232, 112, 10, 0.35),
+      0 0 100px rgba(232, 112, 10, 0.12);
+    transition: box-shadow 400ms ease, border-color 300ms ease;
+  }
+
+  /*
+  ── Clip container ──
+  top: 0 → clip starts 50px above ring (creates peek).
+  Same 420px as ring — side edges align.
+  z-index: 3 → rendered in front of ring.
+  */
+  .photo-clip {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 3;
+    cursor: pointer;
+  }
+
+  /* ── Shimmer sweep on clip hover ── */
+  .photo-clip::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      transparent 25%,
+      rgba(255, 255, 255, 0.11) 50%,
+      transparent 75%
+    );
+    transform: translateX(-120%) translateY(-120%);
+    transition: transform 700ms cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 50%;
+  }
+
+  .photo-clip:hover::after {
+    transform: translateX(120%) translateY(120%);
+  }
+
+  /* ── Profile image — ONLY this scales on hover ── */
+  .photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transform: scale(1);
+    transform-origin: center top;
+    transition: transform 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                filter 500ms ease;
+    filter: brightness(0.95) contrast(1.03) saturate(1.05);
+  }
+
+  .photo-clip:hover .photo-img {
+    transform: scale(1.1);
+    filter: brightness(1.05) contrast(1.01) saturate(1.1);
+  }
+
+  /* ── Floating AWS badge ── */
+  .photo-badge {
+    position: absolute;
+    bottom: 20px;
+    right: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-accent-mid);
+    border-radius: 99px;
+    padding: 7px 16px 7px 10px;
+    z-index: 5;
+    box-shadow: var(--shadow-md), 0 0 16px rgba(232, 112, 10, 0.12);
+    animation: badge-float 3.8s ease-in-out infinite;
+  }
+
+  @keyframes badge-float {
+    0%, 100% { transform: translateY(0px) rotate(-1deg); }
+    50%       { transform: translateY(-7px) rotate(1deg); }
+  }
+
+  .photo-badge__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    flex-shrink: 0;
+    animation: pod-heartbeat 1.8s ease-in-out infinite;
+  }
+
+  .photo-badge__text {
+    font-size: 11px;
+    color: var(--color-accent);
+    white-space: nowrap;
+    line-height: 1;
+    font-family: 'Geist Mono', monospace;
+  }
+
+  /* ─── Scroll indicator ─────────────────────────────────────────────────────── */
+  .hero-scroll-indicator {
+    position: absolute;
+    bottom: var(--space-8);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  .hero-scroll-label {
+    font-size: 10px;
+  }
+
+  /* ─── Responsive ──────────────────────────────────────────────────────────── */
+  @media (max-width: 1100px) {
+    .photo-wrapper  { width: 420px; height: 450px; }
+    .photo-clip,
+    .photo-ring     { width: 360px; height: 360px; }
+    .photo-ring     { top: 44px; }
+    .photo-glow     { top: 44px; width: 440px; height: 440px; }
+    .photo-orbit--1 { width: 430px; height: 430px; top: 15px; left: calc(50% - 215px); }
+    .photo-orbit--2 { width: 402px; height: 402px; top: 29px; left: calc(50% - 201px); box-shadow: 201px 0 0 2px rgba(232,112,10,0.5); }
+    .photo-ring::before {
+      -webkit-mask: radial-gradient(circle, transparent 170px, black 172px, black 182px, transparent 184px);
+      mask: radial-gradient(circle, transparent 170px, black 172px, black 182px, transparent 184px);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero__layout {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+    }
+
+    .hero__photo-side {
+      order: -1;
+    }
+
+    /* Scale: 420→280, peek: 50→34 */
+    .photo-wrapper  { width: 310px; height: 340px; animation: none; }
+    .photo-clip,
+    .photo-ring     { width: 280px; height: 280px; }
+    .photo-ring     { top: 34px; }
+    .photo-glow     { top: 34px; width: 340px; height: 340px; }
+    .photo-orbit--1 { width: 330px; height: 330px; top: 9px;  left: calc(50% - 165px); }
+    .photo-orbit--2 { width: 310px; height: 310px; top: 19px; left: calc(50% - 155px); box-shadow: 155px 0 0 2px rgba(232,112,10,0.5); }
+    .photo-ring::before {
+      -webkit-mask: radial-gradient(circle, transparent 130px, black 132px, black 142px, transparent 144px);
+      mask: radial-gradient(circle, transparent 130px, black 132px, black 142px, transparent 144px);
+    }
+    .photo-badge { right: 6px; bottom: 12px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-ctas { flex-direction: column; align-items: flex-start; }
+    .photo-badge { right: 2px; }
+  }
+</style>
+
+
+<script>
+  import { initCounters } from '../../scripts/counter';
+  initCounters();
+</script>

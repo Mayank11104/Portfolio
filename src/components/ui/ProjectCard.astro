@@ -1,0 +1,221 @@
+---
+// src/components/ui/ProjectCard.astro
+import PipelineBar from './PipelineBar.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  tags: string[];
+  github: string;
+  live?: string;
+  featured?: boolean;
+  pipelineStages: string[];
+  activeStage: number;
+}
+
+const {
+  title,
+  description,
+  tags,
+  github,
+  live,
+  featured = false,
+  pipelineStages,
+  activeStage,
+} = Astro.props;
+---
+
+<article
+  class:list={['project-card', 'card', 'reveal', featured && 'project-card--featured']}
+  aria-label={title}
+>
+  {
+    featured && (
+      <div class="project-card__terminal-bar" aria-hidden="true">
+        <div class="terminal-dot terminal-dot--red"></div>
+        <div class="terminal-dot terminal-dot--amber"></div>
+        <div class="terminal-dot terminal-dot--green"></div>
+        <span class="terminal-path mono">~/projects/{title.toLowerCase().replace(/\s+/g, '-')}</span>
+      </div>
+    )
+  }
+
+  <div class="project-card__body">
+    <header class="project-card__header">
+      <div class="project-card__title-row">
+        <h3 class="project-card__title">{title}</h3>
+        <div class="project-card__links">
+          {
+            github && github !== '#' && (
+              <a
+                href={github}
+                class="project-card__link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${title} on GitHub`}
+              >
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+                </svg>
+                GitHub
+              </a>
+            )
+          }
+          {
+            live && (
+              <a
+                href={live}
+                class="project-card__link project-card__link--live"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Live demo of ${title}`}
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path
+                    d="M2 12L12 2M12 2H6M12 2v6"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                Live
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </header>
+
+    <p class="project-card__description">{description}</p>
+
+    <div class="project-card__pipeline">
+      <PipelineBar stages={pipelineStages} activeIndex={activeStage} />
+    </div>
+
+    <footer class="project-card__tags">
+      {tags.map((tag) => <span class="tag">{tag}</span>)}
+    </footer>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* ── Terminal header (featured only) ── */
+  .project-card__terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    background: rgba(0, 0, 0, 0.25);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .terminal-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .terminal-dot--red    { background: #ff5f57; }
+  .terminal-dot--amber  { background: #febc2e; }
+  .terminal-dot--green  { background: #28c840; }
+
+  .terminal-path {
+    margin-left: 8px;
+    color: var(--color-text-muted);
+    font-size: 11px;
+  }
+
+  /* ── Body ── */
+  .project-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    flex: 1;
+  }
+
+  .project-card__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .project-card__title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .project-card__title {
+    font-size: var(--font-card-title);
+    font-family: 'Geist', sans-serif;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    line-height: 1.3;
+  }
+
+  .project-card--featured .project-card__title {
+    font-size: 22px;
+  }
+
+  .project-card__links {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .project-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-family: 'Geist Mono', monospace;
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast), border-color var(--transition-fast),
+      background var(--transition-fast);
+  }
+
+  .project-card__link:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent-mid);
+    background: var(--color-accent-dim);
+  }
+
+  .project-card__description {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .project-card__pipeline {
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .project-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* ── Featured variant ── */
+  .project-card--featured {
+    border-color: var(--color-accent-mid);
+    box-shadow: var(--shadow-md), 0 0 32px rgba(232, 112, 10, 0.08);
+  }
+</style>

@@ -1,0 +1,262 @@
+---
+// src/components/sections/Timeline.astro
+
+const entries = [
+  {
+    period: 'Early 2023',
+    title: 'Linux & Git Fundamentals',
+    description:
+      'Started with Linux command line, file system navigation, shell scripting, and Git workflow basics. Set up WSL2 on Windows to build a real dev environment.',
+    status: 'done',
+    tags: ['Linux', 'Git', 'Bash', 'WSL2'],
+  },
+  {
+    period: 'Mid 2023',
+    title: 'Docker & Containerization',
+    description:
+      'Learned Docker — from Dockerfiles and image layers to Docker Compose multi-container apps. Understood the "works on my machine" problem and how containers solve it.',
+    status: 'done',
+    tags: ['Docker', 'Docker Compose', 'Container Networking'],
+  },
+  {
+    period: 'Late 2023',
+    title: 'First CI/CD Pipeline',
+    description:
+      'Built my first automated pipeline using Jenkins and GitHub webhooks. Connected code commits to automated build, test, and Docker push workflows.',
+    status: 'done',
+    tags: ['Jenkins', 'GitHub Actions', 'Webhooks', 'Automation'],
+  },
+  {
+    period: 'January 2024',
+    title: 'AWS Cloud Practitioner Certified',
+    description:
+      'Passed the AWS CCP exam — validated understanding of cloud concepts, core AWS services (EC2, S3, IAM, VPC), pricing, and the shared responsibility model.',
+    status: 'done',
+    tags: ['AWS', 'Cloud', 'Certification'],
+    highlight: true,
+  },
+  {
+    period: '2024 – Present',
+    title: 'Kubernetes & Platform Engineering',
+    description:
+      'Deep-diving into Kubernetes — pods, deployments, services, Helm charts, and Minikube for local testing. Exploring platform engineering concepts and internal developer platforms.',
+    status: 'active',
+    tags: ['Kubernetes', 'Helm', 'Platform Engineering'],
+  },
+  {
+    period: 'Now',
+    title: 'Seeking DevOps / Cloud Internship',
+    description:
+      'Actively applying for DevOps and Cloud engineering internships. Looking for a team where I can contribute to real infrastructure, learn from senior engineers, and grow fast.',
+    status: 'pending',
+    tags: ['Open to Opportunities', '2025 Internship'],
+  },
+];
+---
+
+<section class="section timeline" id="timeline" aria-labelledby="timeline-heading">
+  <div class="container">
+    <header class="section-header reveal">
+      <span class="section-label">git log --all --graph</span>
+      <h2 class="section-title heading-wipe" id="timeline-heading">Learning Journey</h2>
+      <p class="section-subtitle">
+        The commits that shaped me as a DevOps engineer.
+      </p>
+    </header>
+
+    <ol class="timeline__list" aria-label="Learning journey timeline">
+      {
+        entries.map((entry, i) => (
+          <li
+            class:list={[
+              'timeline__entry',
+              'reveal',
+              entry.highlight && 'timeline__entry--highlight',
+            ]}
+            style={`transition-delay: ${i * 80}ms`}
+          >
+            <div class="timeline__connector" aria-hidden="true">
+              <div
+                class:list={[
+                  'timeline__dot',
+                  entry.status === 'done' && 'timeline__dot--done',
+                  entry.status === 'active' && 'timeline__dot--active',
+                  entry.status === 'pending' && 'timeline__dot--pending',
+                ]}
+              />
+              <div class="timeline__line" />
+            </div>
+
+            <div class="timeline__content">
+              <div class="timeline__meta">
+                <time class="timeline__period label">{entry.period}</time>
+                {entry.status === 'active' && (
+                  <span class="timeline__status-badge timeline__status-badge--active">
+                    ● active
+                  </span>
+                )}
+                {entry.status === 'pending' && (
+                  <span class="timeline__status-badge timeline__status-badge--pending">
+                    ◎ pending
+                  </span>
+                )}
+              </div>
+              <h3 class="timeline__title">{entry.title}</h3>
+              <p class="timeline__description">{entry.description}</p>
+              <div class="timeline__tags">
+                {entry.tags.map((tag) => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .timeline__list {
+    position: relative;
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 740px;
+  }
+
+  .timeline__entry {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: var(--space-5);
+    padding-bottom: var(--space-10);
+  }
+
+  .timeline__entry:last-child {
+    padding-bottom: 0;
+  }
+
+  /* ── Connector column ── */
+  .timeline__connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .timeline__dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid var(--color-border);
+    background: var(--color-surface);
+    margin-top: 4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .timeline__dot--done {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .timeline__dot--active {
+    background: var(--color-running);
+    border-color: var(--color-running);
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+  }
+
+  .timeline__dot--pending {
+    background: transparent;
+    border-color: var(--color-pending);
+    border-style: dashed;
+  }
+
+  .timeline__line {
+    flex: 1;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--color-accent), var(--color-border));
+    margin-top: 4px;
+  }
+
+  .timeline__entry:last-child .timeline__line {
+    display: none;
+  }
+
+  /* ── Content ── */
+  .timeline__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-bottom: var(--space-2);
+  }
+
+  .timeline__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .timeline__period {
+    color: var(--color-accent);
+    font-size: var(--font-label);
+  }
+
+  .timeline__status-badge {
+    font-size: 10px;
+    font-family: 'Geist Mono', monospace;
+    padding: 2px 7px;
+    border-radius: 99px;
+    border: 1px solid;
+  }
+
+  .timeline__status-badge--active {
+    color: var(--color-running);
+    border-color: rgba(34, 197, 94, 0.3);
+    background: rgba(34, 197, 94, 0.08);
+  }
+
+  .timeline__status-badge--pending {
+    color: var(--color-pending);
+    border-color: rgba(245, 158, 11, 0.3);
+    background: rgba(245, 158, 11, 0.08);
+  }
+
+  .timeline__title {
+    font-size: var(--font-card-title);
+    font-family: 'Geist', sans-serif;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    line-height: 1.3;
+  }
+
+  .timeline__description {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .timeline__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: var(--space-1);
+  }
+
+  /* ── Highlight entry (AWS cert) ── */
+  .timeline__entry--highlight .timeline__content {
+    background: var(--color-surface);
+    border: 1px solid var(--color-accent-mid);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    box-shadow: 0 0 24px rgba(232, 112, 10, 0.08);
+  }
+
+  .timeline__entry--highlight .timeline__title {
+    color: var(--color-accent);
+  }
+</style>

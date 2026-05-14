@@ -1,0 +1,85 @@
+---
+// src/components/sections/Skills.astro
+import SkillCard from '../ui/SkillCard.astro';
+import PipelineBar from '../ui/PipelineBar.astro';
+import { skills } from '../../data/skills';
+
+const pipelineStages = ['git push', 'build', 'test', 'containerize', 'deploy', 'monitor'];
+---
+
+<section class="section skills" id="skills" aria-labelledby="skills-heading">
+  <div class="container">
+    <header class="section-header reveal">
+      <span class="section-label">kubectl get skills</span>
+      <h2 class="section-title heading-wipe" id="skills-heading">Technical Skills</h2>
+      <p class="section-subtitle">
+        Domain-grouped tooling — the stack I use to build, ship, and operate reliable systems.
+      </p>
+    </header>
+
+    <!-- Mini pipeline bar -->
+    <div class="skills__pipeline reveal" aria-label="DevOps pipeline overview">
+      <span class="skills__pipeline-label label">Deployment Pipeline</span>
+      <PipelineBar stages={pipelineStages} activeIndex={5} />
+    </div>
+
+    <!-- Skills grid -->
+    <ul class="skills__grid reveal-group" role="list" aria-label="Skill domains">
+      {
+        skills.map((skill) => (
+          <li>
+            <SkillCard
+              domain={skill.domain}
+              icon={skill.icon}
+              tools={skill.tools}
+              status={skill.status}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .skills__pipeline {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    padding: var(--space-4) var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-10);
+  }
+
+  .skills__pipeline-label {
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .skills__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-6);
+    list-style: none;
+    padding: 0;
+  }
+
+  .skills__grid li {
+    display: flex;
+  }
+
+  .skills__grid li > :global(.skill-card) {
+    flex: 1;
+  }
+
+  @media (max-width: 640px) {
+    .skills__pipeline {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

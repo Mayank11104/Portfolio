@@ -1,0 +1,77 @@
+/* src/styles/typography.css */
+
+/* ─── Font Imports ───────────────────────────────────────────────────────── */
+@import '@fontsource/fraunces/300-italic.css';
+@import '@fontsource/fraunces/400.css';
+@import '@fontsource/geist/400.css';
+@import '@fontsource/geist/500.css';
+@import '@fontsource/geist/600.css';
+@import '@fontsource/geist-mono/400.css';
+
+/* ─── Font Custom Properties ─────────────────────────────────────────────── */
+:root {
+  --font-hero: clamp(52px, 8vw, 96px);
+  --font-section: clamp(32px, 5vw, 48px);
+  --font-card-title: 18px;
+  --font-body: 16px;
+  --font-label: 11px;
+  --font-mono: 13px;
+  --font-nav: 14px;
+}
+
+/* ─── Heading styles ─────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Fraunces', serif;
+  line-height: 1.15;
+  color: var(--color-text-primary);
+}
+
+h1 {
+  font-size: var(--font-hero);
+  font-weight: 300;
+  font-style: italic;
+}
+
+h2 {
+  font-size: var(--font-section);
+  font-weight: 400;
+}
+
+h3 {
+  font-size: var(--font-card-title);
+  font-family: 'Geist', sans-serif;
+  font-weight: 500;
+}
+
+/* ─── Body text ──────────────────────────────────────────────────────────── */
+p {
+  font-size: var(--font-body);
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+/* ─── Display label ──────────────────────────────────────────────────────── */
+.label {
+  font-size: var(--font-label);
+  font-family: 'Geist', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+/* ─── Code / mono ────────────────────────────────────────────────────────── */
+code, kbd, samp, pre {
+  font-family: 'Geist Mono', monospace;
+  font-size: var(--font-mono);
+}
+
+/* ─── Strong / em ────────────────────────────────────────────────────────── */
+strong {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+em {
+  font-style: italic;
+  color: var(--color-accent);
+}

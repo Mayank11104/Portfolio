@@ -1,0 +1,89 @@
+---
+// src/components/ui/SkillCard.astro
+import PodBadge from './PodBadge.astro';
+
+export interface Props {
+  domain: string;
+  icon: string;
+  tools: string[];
+  status: 'active' | 'learning';
+}
+
+const { domain, icon, tools, status } = Astro.props;
+const badgeStatus = status === 'active' ? 'running' : 'pending';
+const badgeLabel = status === 'active' ? 'active' : 'learning';
+---
+
+<article class="skill-card card reveal">
+  <header class="skill-card__header">
+    <span class="skill-card__icon" aria-hidden="true">{icon}</span>
+    <div class="skill-card__meta">
+      <h3 class="skill-card__title">{domain}</h3>
+      <PodBadge status={badgeStatus} label={badgeLabel} />
+    </div>
+  </header>
+
+  <ul class="skill-card__tools" aria-label={`Tools in ${domain}`}>
+    {tools.map((tool) => (
+      <li>
+        <span class="tag skill-tag">{tool}</span>
+      </li>
+    ))}
+  </ul>
+</article>
+
+<style>
+  .skill-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .skill-card:hover {
+    border-color: var(--color-accent-mid);
+    box-shadow: var(--shadow-md);
+  }
+
+  .skill-card__header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .skill-card__icon {
+    font-size: 22px;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .skill-card__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .skill-card__title {
+    font-size: var(--font-card-title);
+    font-family: 'Geist', sans-serif;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    line-height: 1.2;
+  }
+
+  .skill-card__tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0;
+  }
+
+  .skill-card__tools li {
+    list-style: none;
+  }
+
+  .skill-tag {
+    cursor: default;
+  }
+</style>

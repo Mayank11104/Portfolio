@@ -1,0 +1,75 @@
+---
+// src/components/ui/PodBadge.astro
+export interface Props {
+  status: 'running' | 'pending' | 'completed';
+  label: string;
+}
+
+const { status, label } = Astro.props;
+---
+
+<span class:list={['pod-badge', `pod-badge--${status}`]} role="status">
+  <span class:list={['pod-dot', `pod-dot-${status}`]} aria-hidden="true"></span>
+  <span class="pod-label">{label}</span>
+</span>
+
+<style>
+  .pod-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .pod-badge--running {
+    border-color: rgba(34, 197, 94, 0.25);
+    background: rgba(34, 197, 94, 0.07);
+  }
+
+  .pod-badge--pending {
+    border-color: rgba(245, 158, 11, 0.25);
+    background: rgba(245, 158, 11, 0.07);
+  }
+
+  .pod-badge--completed {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .pod-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .pod-dot-running {
+    background: var(--color-running);
+  }
+
+  .pod-dot-pending {
+    background: var(--color-pending);
+  }
+
+  .pod-dot-completed {
+    background: var(--color-done);
+  }
+
+  .pod-label {
+    color: var(--color-text-secondary);
+    line-height: 1;
+  }
+
+  .pod-badge--running .pod-label {
+    color: var(--color-running);
+  }
+
+  .pod-badge--pending .pod-label {
+    color: var(--color-pending);
+  }
+</style>

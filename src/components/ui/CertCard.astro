@@ -1,0 +1,215 @@
+---
+// src/components/ui/CertCard.astro
+export interface Props {
+  name: string;
+  issuer: string;
+  date: string;
+  verifyUrl: string;
+  badgeImage: string;
+  status: 'earned' | 'in-progress';
+  description: string;
+}
+
+const { name, issuer, date, verifyUrl, badgeImage, status, description } = Astro.props;
+const isEarned = status === 'earned';
+---
+
+<article class:list={['cert-card', 'card', 'reveal', isEarned ? 'cert-card--earned' : 'cert-card--progress']}>
+  <!-- Amber left border that draws top→bottom on scroll -->
+  <div class="cert-card__border cert-border" aria-hidden="true"></div>
+
+  <div class="cert-card__inner">
+    <div class="cert-card__badge-wrap">
+      {
+        badgeImage ? (
+          <img
+            src={badgeImage}
+            alt={`${name} badge`}
+            class="cert-card__badge"
+            width="64"
+            height="64"
+            loading="lazy"
+          />
+        ) : (
+          <div class="cert-card__badge-placeholder" aria-label="Badge coming soon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" />
+              <path d="M16 10v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+        )
+      }
+    </div>
+
+    <div class="cert-card__content">
+      <div class="cert-card__top">
+        <div>
+          <span class="cert-card__status-label label">
+            {isEarned ? '✓ Earned' : '⟳ In Progress'}
+          </span>
+          <h3 class="cert-card__name">{name}</h3>
+        </div>
+        {
+          isEarned && verifyUrl && verifyUrl !== '#' && (
+            <a
+              href={verifyUrl}
+              class="cert-card__verify"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Verify ${name} certificate`}
+            >
+              Verify
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path
+                  d="M2 10L10 2M10 2H5M10 2v5"
+                  stroke="currentColor"
+                  stroke-width="1.3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          )
+        }
+      </div>
+
+      <p class="cert-card__description">{description}</p>
+
+      <div class="cert-card__meta">
+        <span class="cert-card__issuer mono">{issuer}</span>
+        <span class="cert-card__dot" aria-hidden="true">·</span>
+        <span class="cert-card__date mono">{date}</span>
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  .cert-card {
+    position: relative;
+    padding-left: calc(var(--space-6) + 4px);
+    overflow: hidden;
+  }
+
+  .cert-card__border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--color-accent);
+    border-radius: 2px 0 0 2px;
+  }
+
+  .cert-card__inner {
+    display: flex;
+    gap: var(--space-5);
+    align-items: flex-start;
+  }
+
+  .cert-card__badge-wrap {
+    flex-shrink: 0;
+  }
+
+  .cert-card__badge {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-md);
+    object-fit: contain;
+    border: 1px solid var(--color-border);
+  }
+
+  .cert-card__badge-placeholder {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    background: var(--color-accent-dim);
+  }
+
+  .cert-card__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .cert-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .cert-card__status-label {
+    color: var(--color-accent);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .cert-card--progress .cert-card__status-label {
+    color: var(--color-pending);
+  }
+
+  .cert-card__name {
+    font-size: var(--font-card-title);
+    font-family: 'Geist', sans-serif;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    line-height: 1.3;
+  }
+
+  .cert-card__verify {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-family: 'Geist Mono', monospace;
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent-mid);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background var(--transition-fast);
+  }
+
+  .cert-card__verify:hover {
+    background: var(--color-accent-dim);
+  }
+
+  .cert-card__description {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .cert-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-muted);
+    font-size: var(--font-mono);
+  }
+
+  .cert-card__dot {
+    opacity: 0.5;
+  }
+
+  @media (max-width: 600px) {
+    .cert-card__inner {
+      flex-direction: column;
+    }
+
+    .cert-card__badge,
+    .cert-card__badge-placeholder {
+      width: 48px;
+      height: 48px;
+    }
+  }
+</style>

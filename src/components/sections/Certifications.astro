@@ -1,0 +1,46 @@
+---
+// src/components/sections/Certifications.astro
+import CertCard from '../ui/CertCard.astro';
+import { certifications } from '../../data/certifications';
+---
+
+<section class="section certifications" id="certifications" aria-labelledby="certs-heading">
+  <div class="container">
+    <header class="section-header reveal">
+      <span class="section-label">aws sts get-caller-identity</span>
+      <h2 class="section-title heading-wipe" id="certs-heading">Certifications</h2>
+      <p class="section-subtitle">
+        Validated cloud knowledge — earned and in progress.
+      </p>
+    </header>
+
+    <ul class="certs__list reveal-group" role="list" aria-label="Certifications">
+      {
+        certifications.map((cert) => (
+          <li>
+            <CertCard
+              name={cert.name}
+              issuer={cert.issuer}
+              date={cert.date}
+              verifyUrl={cert.verifyUrl}
+              badgeImage={cert.badgeImage}
+              status={cert.status}
+              description={cert.description}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .certs__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    list-style: none;
+    padding: 0;
+    max-width: 820px;
+  }
+</style>
