@@ -89,20 +89,22 @@ import PodBadge from '../ui/PodBadge.astro';
         <!-- Orbit ring 2 — counter-clockwise faster -->
         <div class="photo-orbit photo-orbit--2" aria-hidden="true"></div>
 
-        <!-- Decorative ring — stays fixed on hover, breathing glow -->
+        <!-- Decorative ring -->
         <div class="photo-ring" aria-hidden="true"></div>
 
-        <!-- Clip container — image peeks above ring -->
-        <div class="photo-clip">
-          <img
-            src="/images/profileimage.jpeg"
-            alt="Mayank Chaudhari — Cloud & DevOps Engineer"
+        <!-- Clip container: image as CSS background (no right-click Save As) -->
+        <div class="photo-clip" aria-label="Mayank Chaudhari">
+          <!-- CSS background = no direct img src to save -->
+          <div
             class="photo-img"
-            width="420"
-            height="420"
-            loading="eager"
-            decoding="async"
-          />
+            role="img"
+            aria-label="Mayank Chaudhari — Cloud &amp; DevOps Engineer"
+            style="background-image: url('/images/profileimage.jpeg');"
+          ></div>
+          <!-- Transparent shield: blocks right-click, drag, pointer events -->
+          <div class="photo-shield" aria-hidden="true"></div>
+          <!-- Subtle watermark — visible if someone screenshots -->
+          <div class="photo-watermark" aria-hidden="true">© Mayank Chaudhari</div>
         </div>
 
         <!-- Floating badge -->
@@ -460,23 +462,66 @@ import PodBadge from '../ui/PodBadge.astro';
     transform: translateX(120%) translateY(120%);
   }
 
-  /* ── Profile image — ONLY this scales on hover ── */
+  /* ── Profile image as CSS background-div ──
+     WHY: background-image has no "Save Image As" in right-click menu.
+     The div fills the clip, scales on hover, and keeps the peek-out effect.
+  ── */
   .photo-img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: center top;
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
     display: block;
     transform: scale(1);
     transform-origin: center top;
     transition: transform 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
                 filter 500ms ease;
     filter: brightness(0.95) contrast(1.03) saturate(1.05);
+    /* Prevent drag */
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   .photo-clip:hover .photo-img {
     transform: scale(1.1);
     filter: brightness(1.05) contrast(1.01) saturate(1.1);
+  }
+
+  /* ── Transparent shield overlay ──
+     Sits above the photo-img (z-index:1), below watermark.
+     - Intercepts all pointer events → right-click opens page menu, not image menu
+     - Blocks drag-to-desktop
+     - context="never" set via JS
+  ── */
+  .photo-shield {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    background: transparent;
+    pointer-events: all;  /* captures all mouse events on top of image */
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* ── Watermark — barely visible, but survives screenshots ── */
+  .photo-watermark {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 10px;
+    font-family: 'Geist Mono', monospace;
+    color: rgba(255, 255, 255, 0.18);
+    letter-spacing: 0.06em;
+    z-index: 3;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   /* ── Floating AWS badge ── */
@@ -536,7 +581,10 @@ import PodBadge from '../ui/PodBadge.astro';
   }
 
   /* ─── Responsive ──────────────────────────────────────────────────────────── */
+
+  /* 1100px — large laptop: shrink photo slightly */
   @media (max-width: 1100px) {
+    .hero__layout { gap: clamp(24px, 4vw, 60px); }
     .photo-wrapper  { width: 420px; height: 450px; }
     .photo-clip,
     .photo-ring     { width: 360px; height: 360px; }
@@ -550,39 +598,106 @@ import PodBadge from '../ui/PodBadge.astro';
     }
   }
 
+  /* 900px — tablet: stack vertically, photo on top */
   @media (max-width: 900px) {
     .hero__layout {
       grid-template-columns: 1fr;
       grid-template-rows: auto 1fr;
+      gap: var(--space-10);
+      padding-block: var(--space-12);
     }
+    .hero__photo-side { order: -1; }
+    .hero__content { align-items: center; text-align: center; }
+    .hero-tagline { text-align: center; margin-inline: auto; }
+    .hero-ctas { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-underline { margin-inline: auto; }
 
-    .hero__photo-side {
-      order: -1;
-    }
-
-    /* Scale: 420→280, peek: 50→34 */
-    .photo-wrapper  { width: 310px; height: 340px; animation: none; }
+    /* Photo frame scale 420→300, peek 50→38 */
+    .photo-wrapper  { width: 340px; height: 370px; animation: none; }
     .photo-clip,
-    .photo-ring     { width: 280px; height: 280px; }
-    .photo-ring     { top: 34px; }
-    .photo-glow     { top: 34px; width: 340px; height: 340px; }
-    .photo-orbit--1 { width: 330px; height: 330px; top: 9px;  left: calc(50% - 165px); }
-    .photo-orbit--2 { width: 310px; height: 310px; top: 19px; left: calc(50% - 155px); box-shadow: 155px 0 0 2px rgba(232,112,10,0.5); }
+    .photo-ring     { width: 300px; height: 300px; }
+    .photo-ring     { top: 38px; }
+    .photo-glow     { top: 38px; width: 360px; height: 360px; }
+    .photo-orbit--1 { width: 354px; height: 354px; top: 11px; left: calc(50% - 177px); }
+    .photo-orbit--2 { width: 332px; height: 332px; top: 22px; left: calc(50% - 166px); box-shadow: 166px 0 0 2px rgba(232,112,10,0.5); }
     .photo-ring::before {
-      -webkit-mask: radial-gradient(circle, transparent 130px, black 132px, black 142px, transparent 144px);
-      mask: radial-gradient(circle, transparent 130px, black 132px, black 142px, transparent 144px);
+      -webkit-mask: radial-gradient(circle, transparent 142px, black 144px, black 154px, transparent 156px);
+      mask: radial-gradient(circle, transparent 142px, black 144px, black 154px, transparent 156px);
     }
-    .photo-badge { right: 6px; bottom: 12px; }
+    .photo-badge { right: 6px; bottom: 14px; }
   }
 
+  /* 640px — large mobile */
+  @media (max-width: 640px) {
+    .hero-stats { gap: var(--space-5); }
+    .hero-stat__value { font-size: clamp(22px, 6vw, 32px); }
+    .hero-stat__divider { height: 28px; }
+
+    /* Photo frame scale 300→240 */
+    .photo-wrapper  { width: 270px; height: 295px; }
+    .photo-clip,
+    .photo-ring     { width: 240px; height: 240px; }
+    .photo-ring     { top: 30px; }
+    .photo-glow     { top: 30px; width: 290px; height: 290px; }
+    .photo-orbit--1 { width: 284px; height: 284px; top: 8px;  left: calc(50% - 142px); }
+    .photo-orbit--2 { width: 266px; height: 266px; top: 17px; left: calc(50% - 133px); box-shadow: 133px 0 0 2px rgba(232,112,10,0.5); }
+    .photo-ring::before {
+      -webkit-mask: radial-gradient(circle, transparent 112px, black 114px, black 122px, transparent 124px);
+      mask: radial-gradient(circle, transparent 112px, black 114px, black 122px, transparent 124px);
+    }
+    .photo-badge { font-size: 10px; padding: 4px 10px 4px 7px; right: 0; bottom: 8px; }
+  }
+
+  /* 480px — mobile */
   @media (max-width: 480px) {
-    .hero-ctas { flex-direction: column; align-items: flex-start; }
-    .photo-badge { right: 2px; }
+    .hero__layout { padding-block: var(--space-10); gap: var(--space-8); }
+    .hero-ctas { flex-direction: column; align-items: center; width: 100%; }
+    .hero-ctas :global(a),
+    .hero-ctas :global(button) { width: 100%; justify-content: center; }
+    .hero-stats { gap: var(--space-4); }
+    .hero-tagline { font-size: 14px; }
+
+    /* Scroll indicator hidden on small screens */
+    .hero-scroll-indicator { display: none; }
+  }
+
+  /* 375px — small mobile */
+  @media (max-width: 375px) {
+    .hero-stats { flex-direction: column; align-items: center; gap: var(--space-3); }
+    .hero-stat__divider { display: none; }
   }
 </style>
+
+
+
 
 
 <script>
   import { initCounters } from '../../scripts/counter';
   initCounters();
+
+  // ── Photo Protection ────────────────────────────────────────────────────────
+  // Blocks right-click context menu, drag, and text-selection on the photo area.
+  // NOTE: This is a deterrent, not unbreakable — DevTools can still access cache.
+  const photoWrapper = document.querySelector('.photo-wrapper') as HTMLElement | null;
+
+  if (photoWrapper) {
+    // Block right-click context menu on photo area
+    photoWrapper.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      return false;
+    });
+
+    // Block drag (drag-to-desktop)
+    photoWrapper.addEventListener('dragstart', (e) => {
+      e.preventDefault();
+      return false;
+    });
+
+    // Block text/element selection
+    photoWrapper.addEventListener('selectstart', (e) => {
+      e.preventDefault();
+    });
+  }
 </script>

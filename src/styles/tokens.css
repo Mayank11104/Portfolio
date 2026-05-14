@@ -38,8 +38,8 @@
 
   /* ─── Layout ─────────────────────────────────────────────────────────────── */
   --grid-max: 1200px;
-  --grid-padding: clamp(20px, 5vw, 80px);
-  --section-py: 120px;
+  --grid-padding: clamp(16px, 5vw, 80px);
+  --section-py: clamp(64px, 10vw, 120px);
 
   /* ─── Border Radius ──────────────────────────────────────────────────────── */
   --radius-sm: 4px;

@@ -10,12 +10,12 @@
 
 /* ─── Font Custom Properties ─────────────────────────────────────────────── */
 :root {
-  --font-hero: clamp(52px, 8vw, 96px);
-  --font-section: clamp(32px, 5vw, 48px);
-  --font-card-title: 18px;
-  --font-body: 16px;
-  --font-label: 11px;
-  --font-mono: 13px;
+  --font-hero: clamp(38px, 7vw, 96px);
+  --font-section: clamp(26px, 4vw, 48px);
+  --font-card-title: clamp(15px, 2vw, 18px);
+  --font-body: clamp(14px, 1.8vw, 16px);
+  --font-label: clamp(10px, 1.2vw, 11px);
+  --font-mono: clamp(11px, 1.4vw, 13px);
   --font-nav: 14px;
 }
 

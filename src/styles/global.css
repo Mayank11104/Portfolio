@@ -88,6 +88,11 @@ button {
   padding-block: var(--section-py);
 }
 
+/* Offset for fixed nav (64px) + small breathing room */
+section[id] {
+  scroll-margin-top: 72px;
+}
+
 /* ─── Section header ─────────────────────────────────────────────────────── */
 .section-header {
   margin-bottom: var(--space-12);
@@ -181,15 +186,48 @@ hr.divider {
   font-size: var(--font-mono);
 }
 
-/* ─── Responsive helpers ─────────────────────────────────────────────────── */
-@media (max-width: 768px) {
-  :root {
-    --section-py: 80px;
+/* ─── Responsive global fixes ────────────────────────────────────────────── */
+
+/* 1024px — laptop */
+@media (max-width: 1024px) {
+  .section-header {
+    margin-bottom: var(--space-10);
   }
 }
 
-@media (max-width: 480px) {
-  :root {
-    --section-py: 60px;
+/* 768px — tablet */
+@media (max-width: 768px) {
+  .section-header {
+    margin-bottom: var(--space-8);
+  }
+  .card {
+    padding: var(--space-4);
+  }
+  .section-subtitle {
+    font-size: 14px;
   }
 }
+
+/* 480px — mobile */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+  .section-header {
+    margin-bottom: var(--space-6);
+  }
+  .card {
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+  }
+  .tag {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+}
+
+/* Utility: hide on mobile */
+@media (max-width: 640px) {
+  .hide-mobile { display: none !important; }
+}
+

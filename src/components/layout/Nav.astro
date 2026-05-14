@@ -103,6 +103,36 @@
     border-bottom: 1px solid transparent;
   }
 
+  /* Scrolled state — solid backdrop so content doesn't bleed through */
+  .nav-scrolled {
+    background: rgba(15, 17, 23, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 1px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  html.light .nav-scrolled {
+    background: rgba(247, 245, 241, 0.92);
+    border-bottom-color: rgba(17, 19, 24, 0.08);
+    box-shadow: 0 1px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  /* On mobile: always show a solid bg (even before scroll) so nav
+     doesn't overlap content when the mobile menu is closed */
+  @media (max-width: 768px) {
+    .nav-wrapper {
+      background: rgba(15, 17, 23, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom-color: rgba(255, 255, 255, 0.06);
+    }
+    html.light .nav-wrapper {
+      background: rgba(247, 245, 241, 0.95);
+      border-bottom-color: rgba(17, 19, 24, 0.07);
+    }
+  }
+
   .nav {
     display: flex;
     align-items: center;
@@ -236,16 +266,33 @@
     transition: transform var(--transition-base), opacity var(--transition-fast);
   }
 
-  /* ── Mobile menu ── */
+  /* ── Mobile menu ──
+     CRITICAL: position:absolute keeps the menu OUT of nav-wrapper's height
+     calculation. Without this, the hidden menu adds ~340px to the fixed
+     header, covering page content with an opaque dark block.
+  ── */
   .nav-mobile {
     display: none;
+    position: absolute;       /* float below nav bar, NOT in flow */
+    top: 100%;                /* directly below the 64px nav bar */
+    left: 0;
+    right: 0;
     padding: var(--space-4) var(--grid-padding) var(--space-6);
     border-top: 1px solid var(--color-border);
-    background: var(--color-surface);
+    background: rgba(15, 17, 23, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
     transform: translateY(-8px);
     opacity: 0;
     transition: opacity var(--transition-base), transform var(--transition-base);
     pointer-events: none;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+  }
+
+  html.light .nav-mobile {
+    background: rgba(247, 245, 241, 0.98);
   }
 
   .nav-mobile[aria-hidden="false"] {

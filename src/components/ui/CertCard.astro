@@ -202,14 +202,17 @@ const isEarned = status === 'earned';
   }
 
   @media (max-width: 600px) {
-    .cert-card__inner {
-      flex-direction: column;
-    }
-
+    .cert-card { padding-left: calc(var(--space-4) + 4px); }
+    .cert-card__top { flex-direction: column; gap: var(--space-2); align-items: flex-start; }
+    .cert-card__inner { gap: var(--space-3); }
     .cert-card__badge,
-    .cert-card__badge-placeholder {
-      width: 48px;
-      height: 48px;
-    }
+    .cert-card__badge-placeholder { width: 48px; height: 48px; }
+    .cert-card__description { font-size: 13px; }
+  }
+
+  @media (max-width: 480px) {
+    .cert-card__inner { flex-direction: column; }
+    .cert-card__meta { flex-wrap: wrap; gap: 4px; }
+    .cert-card__name { font-size: 15px; }
   }
 </style>

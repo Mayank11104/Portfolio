@@ -200,6 +200,19 @@ import PodBadge from '../ui/PodBadge.astro';
   @media (max-width: 860px) {
     .about__grid {
       grid-template-columns: 1fr;
+      gap: var(--space-8);
     }
+  }
+
+  @media (max-width: 640px) {
+    .about__bio p { font-size: 15px; }
+    .about__badges { gap: var(--space-2); }
+    .about__facts { padding: var(--space-4); }
+    .about__facts-grid { gap: var(--space-3); }
+  }
+
+  @media (max-width: 480px) {
+    .fact-item__value { font-size: 13px; padding-left: 16px; }
+    .about__bio p { font-size: 14px; }
   }
 </style>

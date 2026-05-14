@@ -259,4 +259,19 @@ const entries = [
   .timeline__entry--highlight .timeline__title {
     color: var(--color-accent);
   }
+
+  /* ─── Responsive ─────────────────────────────────────────────────────────── */
+  @media (max-width: 640px) {
+    .timeline__list { max-width: 100%; }
+    .timeline__entry { grid-template-columns: 24px 1fr; gap: var(--space-3); padding-bottom: var(--space-8); }
+    .timeline__dot { width: 12px; height: 12px; }
+    .timeline__description { font-size: 13px; }
+    .timeline__entry--highlight .timeline__content { padding: var(--space-4); }
+  }
+
+  @media (max-width: 480px) {
+    .timeline__entry { gap: var(--space-2); padding-bottom: var(--space-6); }
+    .timeline__title { font-size: 14px; }
+    .timeline__meta { flex-wrap: wrap; gap: var(--space-2); }
+  }
 </style>
