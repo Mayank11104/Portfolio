@@ -1,15 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="12" fill="#0F1117"/>
-  <rect width="64" height="64" rx="12" fill="none" stroke="#E8700A" stroke-width="1.5" opacity="0.4"/>
-  <!-- M -->
-  <text
-    x="10"
-    y="46"
-    font-family="Georgia, 'Times New Roman', serif"
-    font-size="36"
-    font-style="italic"
-    font-weight="300"
-    fill="#E8700A"
-    letter-spacing="-2"
-  >MC</text>
+  <!-- Hexagon -->
+  <polygon points="32,4 56,18 56,46 32,60 8,46 8,18"
+    fill="#0F1117" stroke="#E8700A" stroke-width="2"/>
+  <!-- Inner amber dot -->
+  <circle cx="32" cy="32" r="6" fill="#E8700A" opacity="0.9"/>
 </svg>
