@@ -50,4 +50,10 @@ export const skills: SkillDomain[] = [
     tools: ['Linux', 'Ubuntu', 'WSL2', 'Shell Environment', 'System Administration'],
     status: 'active',
   },
+  {
+    domain: 'DevOps Pipeline',
+    icon: '🔄',
+    tools: ['git push', 'build', 'test', 'containerize', 'deploy', 'monitor'],
+    status: 'active',
+  },
 ];
