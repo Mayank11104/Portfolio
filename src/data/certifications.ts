@@ -21,14 +21,4 @@ export const certifications: Certification[] = [
     description:
       'Foundational cloud certification validating knowledge of AWS services, cloud concepts, security, and pricing models.',
   },
-  {
-    name: 'AWS Solutions Architect Associate',
-    issuer: 'Amazon Web Services',
-    date: 'In Progress — Target Q3 2025',
-    verifyUrl: '#',
-    badgeImage: '',
-    status: 'in-progress',
-    description:
-      'Associate-level certification covering architectural design principles, high availability, and cost-optimized solutions on AWS.',
-  },
 ];

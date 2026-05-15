@@ -89,32 +89,168 @@ import PodBadge from '../ui/PodBadge.astro';
         <!-- Orbit ring 2 — counter-clockwise faster -->
         <div class="photo-orbit photo-orbit--2" aria-hidden="true"></div>
 
-        <!-- Decorative ring -->
+        <!-- Decorative amber ring -->
         <div class="photo-ring" aria-hidden="true"></div>
 
-        <!-- Clip container: image as CSS background (no right-click Save As) -->
-        <div class="photo-clip" aria-label="Mayank Chaudhari">
-          <!-- CSS background = no direct img src to save -->
-          <div
-            class="photo-img"
-            role="img"
-            aria-label="Mayank Chaudhari — Cloud &amp; DevOps Engineer"
-            style="background-image: url('/images/profileimage.jpeg');"
-          ></div>
-          <!-- Transparent shield: blocks right-click, drag, pointer events -->
-          <div class="photo-shield" aria-hidden="true"></div>
-          <!-- Subtle watermark — visible if someone screenshots -->
-          <div class="photo-watermark" aria-hidden="true">© Mayank Chaudhari</div>
-        </div>
+        <!-- ══ Tech stack cluster ══════════════════════════════════════ -->
+        <div class="tech-cluster" aria-label="Tech stack I work with">
 
-        <!-- Floating badge -->
-        <div class="photo-badge" aria-label="AWS Certified Cloud Practitioner">
-          <span class="photo-badge__dot" aria-hidden="true"></span>
-          <span class="photo-badge__text mono">AWS Certified</span>
-        </div>
+          <!-- Animated particle dots background -->
+          <div class="tc-particles" aria-hidden="true">
+            <span class="tc-dot" style="--x:18%;--y:22%;--s:3px;--d:0s"></span>
+            <span class="tc-dot" style="--x:72%;--y:18%;--s:2px;--d:0.7s"></span>
+            <span class="tc-dot" style="--x:85%;--y:55%;--s:4px;--d:1.2s"></span>
+            <span class="tc-dot" style="--x:65%;--y:82%;--s:2px;--d:0.3s"></span>
+            <span class="tc-dot" style="--x:30%;--y:78%;--s:3px;--d:1.8s"></span>
+            <span class="tc-dot" style="--x:10%;--y:55%;--s:2px;--d:0.9s"></span>
+            <span class="tc-dot" style="--x:50%;--y:10%;--s:3px;--d:2.1s"></span>
+            <span class="tc-dot" style="--x:42%;--y:90%;--s:2px;--d:1.5s"></span>
+          </div>
 
-      </div>
-    </div>
+          <!-- Docker — top center, tooltip below -->
+          <div class="tc-card tc-card--tip-below" style="--anim:tc-float-a;--d:0s;--dur:6.2s;top:2%;left:50%;transform:translate(-50%,-50%)">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="1" y="6" width="2.8" height="2.2" rx=".4" fill="#2496ED"/>
+              <rect x="4.6" y="6" width="2.8" height="2.2" rx=".4" fill="#2496ED"/>
+              <rect x="8.2" y="6" width="2.8" height="2.2" rx=".4" fill="#2496ED"/>
+              <rect x="4.6" y="3.4" width="2.8" height="2.2" rx=".4" fill="#2496ED"/>
+              <path d="M12.5 8.2c.8-.8 2-.6 2-.6s.4 2-1.6 3H2.5C.5 10.6 1 8.8 1 8.8s.8 0 1.2-.6" stroke="#2496ED" stroke-width=".9" stroke-linecap="round"/>
+            </svg>
+            <span>Docker</span>
+            <div class="tc-tooltip">
+              <strong class="tc-tip-title">Docker</strong>
+              <p class="tc-tip-desc">Packages apps and their dependencies into portable containers — eliminating "works on my machine" forever.</p>
+            </div>
+          </div>
+
+          <!-- Kubernetes — top right, tooltip left -->
+          <div class="tc-card tc-card--tip-left" style="--anim:tc-float-b;--d:0.8s;--dur:7.1s;top:16%;left:76%">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.5" stroke="#326CE5" stroke-width="1"/>
+              <path d="M8 2v3M8 11v3M2 8h3M11 8h3" stroke="#326CE5" stroke-width="1" stroke-linecap="round"/>
+              <circle cx="8" cy="8" r="2" fill="#326CE5"/>
+            </svg>
+            <span>Kubernetes</span>
+            <div class="tc-tooltip">
+              <strong class="tc-tip-title">Kubernetes</strong>
+              <p class="tc-tip-desc">Orchestrates containers at scale — auto-healing, load balancing, and rolling deploys across clusters.</p>
+            </div>
+          </div>
+
+          <!-- AWS — right edge, tooltip left -->
+          <div class="tc-card tc-card--tip-left" style="--anim:tc-float-c;--d:1.4s;--dur:5.6s;top:40%;left:82%">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 10c-.8-.4-1.5-1.2-1.5-2.2C1.5 6.3 2.8 5 4.4 5c.1 0 .3 0 .4.1C5.2 3.8 6.5 3 8 3c2.2 0 4 1.8 4 4h.5C13.9 7 15 8.1 15 9.5S13.9 12 12.5 12H3.5" stroke="#FF9900" stroke-width="1.1" stroke-linecap="round"/>
+              <path d="M5 13l1.5-1.5M11 13l-1.5-1.5" stroke="#FF9900" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+            <span>AWS</span>
+            <div class="tc-tooltip">
+              <strong class="tc-tip-title">AWS</strong>
+              <p class="tc-tip-desc">EC2, S3, IAM, Lambda — the cloud backbone I use for deployments, storage, and infrastructure hosting.</p>
+            </div>
+          </div>
+
+          <!-- Terraform — bottom right, tooltip left -->
+          <div class="tc-card tc-card--tip-left" style="--anim:tc-float-a;--d:2s;--dur:6.6s;top:66%;left:70%">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 4.5L10 7v5l-4-2.5V4.5z" fill="#7B42BC" opacity=".8"/>
+              <path d="M10.5 4L14.5 6.5V11L10.5 8.5V4z" fill="#7B42BC"/>
+              <path d="M1.5 2L5.5 4.5V9L1.5 6.5V2z" fill="#7B42BC" opacity=".6"/>
+              <path d="M6 13.5l4-2.5" stroke="#7B42BC" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+            <span>Terraform</span>
+            <div class="tc-tooltip">
+              <strong class="tc-tip-title">Terraform</strong>
+              <p class="tc-tip-desc">Defines entire cloud infrastructure as versioned HCL code. One `terraform apply` = full stack provisioned.</p>
+            </div>
+          </div>
+
+          <!-- Python — bottom center, tooltip above (default) -->
+          <div class="tc-card" style="--anim:tc-float-b;--d:0.4s;--dur:6s;top:90%;left:50%;transform:translate(-50%,-50%)">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1.5C5.5 1.5 4 2.8 4 4.5V6h4v.5H2.5C1.4 6.5 1 7.5 1 8.5s.5 2.5 1.5 2.5H4v1c0 1.7 1.5 2.5 4 2.5s4-1 4-2.5V10H8v-.5h5.5c1.1 0 1.5-1 1.5-2s-.5-2.5-1.5-2.5H12V4.5C12 2.8 10.5 1.5 8 1.5z" stroke="#3776AB" stroke-width="1" stroke-linejoin="round"/>
+              <circle cx="6.2" cy="4" r=".7" fill="#3776AB"/>
+              <circle cx="9.8" cy="12" r=".7" fill="#FFD43B"/>
+            </svg>
+            <span>Python</span>
+            <div class="tc-tooltip">
+              <strong class="tc-tip-title">Python</strong>
+              <p class="tc-tip-desc">Scripting, automation, monitoring tools, and CI/CD utilities — the glue of DevOps workflows.</p>
+            </div>
+          </div>
+
+          <!-- Linux — bottom left, tooltip right -->
+          <div class="tc-card tc-card--tip-right" style="--anim:tc-float-c;--d:1.6s;--dur:5.9s;top:66%;left:10%">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1.5C6 1.5 5 3 5 5c0 1.5.3 2.5.8 3.5L5 10.5c-.5.5-.5 1.5 0 2s2 1 3 1h1c1 0 2.5-.5 3-1s.5-1.5 0-2l-.8-2C11.7 7.5 12 6.5 12 5c0-2-1-3.5-3-3.5H8z" stroke="#FCC624" stroke-width="1" stroke-linejoin="round"/>
+              <circle cx="6.5" cy="5.5" r=".8" fill="#FCC624"/>
+              <circle cx="9.5" cy="5.5" r=".8" fill="#FCC624"/>
+              <path d="M6 9h4" stroke="#FCC624" stroke-width=".9" stroke-linecap="round"/>
+            </svg>
+            <span>Linux</span>
+            <div class="tc-tooltip">
+              <strong class="tc-tip-title">Linux</strong>
+              <p class="tc-tip-desc">The foundation of all servers. Shell, cron, systemd, networking — everything runs on Linux.</p>
+            </div>
+          </div>
+
+          <!-- GitHub Actions — left edge, tooltip right -->
+          <div class="tc-card tc-card--tip-right" style="--anim:tc-float-a;--d:0.2s;--dur:7.3s;top:40%;left:2%">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.5" stroke="rgba(255,255,255,.5)" stroke-width="1"/>
+              <circle cx="8" cy="4" r="1.5" fill="rgba(255,255,255,.8)"/>
+              <path d="M8 5.5v3l2 2" stroke="rgba(255,255,255,.8)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>GH Actions</span>
+            <div class="tc-tooltip">
+              <strong class="tc-tip-title">GitHub Actions</strong>
+              <p class="tc-tip-desc">Automates build, test, and deploy pipelines on every push or PR — CI/CD baked into GitHub.</p>
+            </div>
+          </div>
+
+          <!-- Git — top left, tooltip right -->
+          <div class="tc-card tc-card--tip-right" style="--anim:tc-float-b;--d:1s;--dur:6.9s;top:16%;left:10%">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M14.5 7.3L8.7 1.5a1 1 0 00-1.4 0L6 2.8l1.7 1.7A1.2 1.2 0 019.3 6l1.6 1.6a1.2 1.2 0 11-.9.9L8.5 7v3.8a1.2 1.2 0 11-1 0V6.8A1.2 1.2 0 016.7 5L5 3.4 1.5 6.9a1 1 0 000 1.4l5.8 5.8a1 1 0 001.4 0l5.8-5.8a1 1 0 000-1.4z" fill="#F05032"/>
+            </svg>
+            <span>Git</span>
+            <div class="tc-tooltip">
+              <strong class="tc-tip-title">Git</strong>
+              <p class="tc-tip-desc">Version control for everything — code, configs, IaC. Branches, commits, and rollbacks are daily workflow.</p>
+            </div>
+          </div>
+
+          <!-- Bash — inner upper, tooltip below -->
+          <div class="tc-card tc-card--tip-below" style="--anim:tc-float-c;--d:1.2s;--dur:5.3s;top:28%;left:50%;transform:translate(-50%,-50%)">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="1.5" y="2" width="13" height="12" rx="2" stroke="#4EAA25" stroke-width="1"/>
+              <path d="M4.5 6l2 2-2 2" stroke="#4EAA25" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 10h2.5" stroke="#4EAA25" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+            <span>Bash</span>
+            <div class="tc-tooltip">
+              <strong class="tc-tip-title">Bash</strong>
+              <p class="tc-tip-desc">Shell scripting for server automation, deployments, cron jobs, and infrastructure operations.</p>
+            </div>
+          </div>
+
+          <!-- Prometheus — inner lower, tooltip above (default) -->
+          <div class="tc-card" style="--anim:tc-float-a;--d:1.8s;--dur:6.4s;top:56%;left:48%">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.5" stroke="#E6522C" stroke-width="1"/>
+              <path d="M5 11L8 5l3 6" stroke="#E6522C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6.2 8.8h3.6" stroke="#E6522C" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+            <span>Prometheus</span>
+            <div class="tc-tooltip">
+              <strong class="tc-tip-title">Prometheus</strong>
+              <p class="tc-tip-desc">Collects time-series metrics from services and powers alerting with PromQL — real-time observability.</p>
+            </div>
+          </div>
+
+        </div>
+        <!-- ══ End tech cluster ══════════════════════════════════════ -->
+
 
   </div>
 
@@ -352,216 +488,180 @@ import PodBadge from '../ui/PodBadge.astro';
   @keyframes orbit-cw  { to { transform: rotate(360deg); } }
   @keyframes orbit-ccw { to { transform: rotate(-360deg); } }
 
-  /*
-  ── Decorative ring ──
-  z-index: 2 → sits below clip but above orbit/glow.
-  Has a spinning conic arc via ::before pseudo-element.
-  Breathes with a pulsing box-shadow aura.
-  */
-  .photo-ring {
-    position: absolute;
-    top: 50px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 420px;
-    height: 420px;
-    border-radius: 50%;
-    border: 2.5px solid var(--color-accent);
-    pointer-events: none;
-    z-index: 2;
-    animation: ring-breathe 3.5s ease-in-out infinite;
-    /* Conic sweep arc sits on ::before */
-  }
+  /* ══════════════════════════════════════════════════════════════════
+     TECH CLUSTER — floating stack cards with animated background
+  ══════════════════════════════════════════════════════════════════ */
 
-  /* Spinning conic arc on top of the solid ring */
-  .photo-ring::before {
-    content: '';
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    background: conic-gradient(
-      from 0deg,
-      transparent 0%,
-      transparent 60%,
-      rgba(232, 112, 10, 0.65) 78%,
-      rgba(255, 180, 80, 0.9)  88%,
-      rgba(232, 112, 10, 0.65) 94%,
-      transparent 100%
-    );
-    animation: ring-sweep-cw 4s linear infinite;
-    /* Mask to only show the arc at the ring edge */
-    -webkit-mask: radial-gradient(circle, transparent 200px, black 202px, black 213px, transparent 215px);
-    mask: radial-gradient(circle, transparent 200px, black 202px, black 213px, transparent 215px);
-  }
-
-  @keyframes ring-sweep-cw { to { transform: rotate(360deg); } }
-
-  @keyframes ring-breathe {
-    0%, 100% {
-      box-shadow:
-        0 0 20px rgba(232, 112, 10, 0.2),
-        0 0 0 1px rgba(232, 112, 10, 0.08);
-    }
-    50% {
-      box-shadow:
-        0 0 40px rgba(232, 112, 10, 0.38),
-        0 0 0 1px rgba(232, 112, 10, 0.16),
-        0 0 80px rgba(232, 112, 10, 0.12);
-    }
-  }
-
-  /* Stronger glow on hover */
-  .photo-wrapper:hover .photo-ring {
-    animation: none;
-    border-color: rgba(232, 112, 10, 0.95);
-    box-shadow:
-      0 0 0 6px rgba(232, 112, 10, 0.14),
-      0 0 50px rgba(232, 112, 10, 0.35),
-      0 0 100px rgba(232, 112, 10, 0.12);
-    transition: box-shadow 400ms ease, border-color 300ms ease;
-  }
-
-  /*
-  ── Clip container ──
-  top: 0 → clip starts 50px above ring (creates peek).
-  Same 420px as ring — side edges align.
-  z-index: 3 → rendered in front of ring.
-  */
-  .photo-clip {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 420px;
-    height: 420px;
-    border-radius: 50%;
-    overflow: hidden;
-    z-index: 3;
-    cursor: pointer;
-  }
-
-  /* ── Shimmer sweep on clip hover ── */
-  .photo-clip::after {
-    content: '';
+  .tech-cluster {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      135deg,
-      transparent 25%,
-      rgba(255, 255, 255, 0.11) 50%,
-      transparent 75%
-    );
-    transform: translateX(-120%) translateY(-120%);
-    transition: transform 700ms cubic-bezier(0.4, 0, 0.2, 1);
-    pointer-events: none;
-    z-index: 1;
-    border-radius: 50%;
+    z-index: 3;
+    pointer-events: none;   /* wrapper passes events; cards enable their own */
   }
 
-  .photo-clip:hover::after {
-    transform: translateX(120%) translateY(120%);
-  }
-
-  /* ── Profile image as CSS background-div ──
-     WHY: background-image has no "Save Image As" in right-click menu.
-     The div fills the clip, scales on hover, and keeps the peek-out effect.
-  ── */
-  .photo-img {
-    width: 100%;
-    height: 100%;
-    background-size: cover;
-    background-position: center top;
-    background-repeat: no-repeat;
-    display: block;
-    transform: scale(1);
-    transform-origin: center top;
-    transition: transform 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                filter 500ms ease;
-    filter: brightness(0.95) contrast(1.03) saturate(1.05);
-    /* Prevent drag */
-    -webkit-user-drag: none;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-
-  .photo-clip:hover .photo-img {
-    transform: scale(1.1);
-    filter: brightness(1.05) contrast(1.01) saturate(1.1);
-  }
-
-  /* ── Transparent shield overlay ──
-     Sits above the photo-img (z-index:1), below watermark.
-     - Intercepts all pointer events → right-click opens page menu, not image menu
-     - Blocks drag-to-desktop
-     - context="never" set via JS
-  ── */
-  .photo-shield {
+  /* ── Particle dots ── */
+  .tc-particles {
     position: absolute;
     inset: 0;
-    z-index: 2;
-    border-radius: inherit;
-    background: transparent;
-    pointer-events: all;  /* captures all mouse events on top of image */
-    -webkit-user-drag: none;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-
-  /* ── Watermark — barely visible, but survives screenshots ── */
-  .photo-watermark {
-    position: absolute;
-    bottom: 12px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    font-size: 10px;
-    font-family: 'Geist Mono', monospace;
-    color: rgba(255, 255, 255, 0.18);
-    letter-spacing: 0.06em;
-    z-index: 3;
     pointer-events: none;
-    user-select: none;
-    -webkit-user-select: none;
   }
 
-  /* ── Floating AWS badge ── */
-  .photo-badge {
+  .tc-dot {
     position: absolute;
-    bottom: 20px;
-    right: 18px;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-accent-mid);
-    border-radius: 99px;
-    padding: 7px 16px 7px 10px;
-    z-index: 5;
-    box-shadow: var(--shadow-md), 0 0 16px rgba(232, 112, 10, 0.12);
-    animation: badge-float 3.8s ease-in-out infinite;
-  }
-
-  @keyframes badge-float {
-    0%, 100% { transform: translateY(0px) rotate(-1deg); }
-    50%       { transform: translateY(-7px) rotate(1deg); }
-  }
-
-  .photo-badge__dot {
-    width: 8px;
-    height: 8px;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s, 3px);
+    height: var(--s, 3px);
     border-radius: 50%;
     background: var(--color-accent);
-    flex-shrink: 0;
-    animation: pod-heartbeat 1.8s ease-in-out infinite;
+    opacity: 0.35;
+    animation: dot-pulse 3s var(--d, 0s) ease-in-out infinite;
   }
 
-  .photo-badge__text {
-    font-size: 11px;
-    color: var(--color-accent);
-    white-space: nowrap;
-    line-height: 1;
-    font-family: 'Geist Mono', monospace;
+  @keyframes dot-pulse {
+    0%, 100% { opacity: 0.15; transform: scale(1); }
+    50%       { opacity: 0.7;  transform: scale(1.8); }
   }
+
+  /* ── Individual tech card ── */
+  .tc-card {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 16px 10px 12px;
+    background: rgba(22, 27, 37, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+    cursor: default;
+    pointer-events: auto;
+    white-space: nowrap;
+    /* Each card picks its animation via --anim CSS var */
+    animation: var(--anim, tc-float-a) var(--dur, 6s) var(--d, 0s) ease-in-out infinite;
+    transition: border-color 250ms ease, box-shadow 250ms ease;
+    /* Needed so tooltip can overflow card bounds */
+    overflow: visible;
+  }
+
+  .tc-card:hover {
+    border-color: rgba(232, 112, 10, 0.55);
+    box-shadow:
+      0 8px 28px rgba(0,0,0,0.4),
+      0 0 20px rgba(232,112,10,0.22),
+      inset 0 1px 0 rgba(255,255,255,0.12);
+    animation-play-state: paused;   /* freeze float on hover */
+    z-index: 20;
+  }
+
+  .tc-card span {
+    font-size: 13px;
+    font-family: 'Geist Mono', monospace;
+    color: #f0ede8;
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+
+  /* ── 3 distinct float animations for organic movement ── */
+  @keyframes tc-float-a {
+    0%,100% { transform: translateY(0px)   translateX(0px)   rotate(0deg);   }
+    25%      { transform: translateY(-11px) translateX(4px)   rotate(1.2deg); }
+    75%      { transform: translateY(-5px)  translateX(-3px)  rotate(-0.6deg);}
+  }
+  @keyframes tc-float-b {
+    0%,100% { transform: translateY(0px)   translateX(0px)   rotate(0deg);   }
+    33%      { transform: translateY(-13px) translateX(-5px)  rotate(-1.4deg);}
+    66%      { transform: translateY(-6px)  translateX(3px)   rotate(0.8deg); }
+  }
+  @keyframes tc-float-c {
+    0%,100% { transform: translateY(0px)   translateX(0px)   rotate(0deg);   }
+    40%      { transform: translateY(-9px)  translateX(6px)   rotate(1.6deg); }
+    80%      { transform: translateY(-15px) translateX(-4px)  rotate(-1deg);  }
+  }
+
+  /* ── Tooltip card ── */
+  .tc-tooltip {
+    position: absolute;
+    /* default: appears ABOVE the card */
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    width: 200px;
+    padding: 11px 13px;
+    background: rgba(10, 12, 18, 0.97);
+    border: 1px solid rgba(232, 112, 10, 0.35);
+    border-radius: 10px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(232,112,10,0.1);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 200ms ease, transform 200ms ease, visibility 200ms ease;
+    z-index: 30;
+    white-space: normal;
+  }
+
+  .tc-card:hover .tc-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Tooltip pointing DOWN (card at bottom — tooltip above, same as default) */
+  /* Tooltip pointing UP — card at top, so tooltip below */
+  .tc-card--tip-below .tc-tooltip {
+    bottom: auto;
+    top: calc(100% + 12px);
+    transform: translateX(-50%) translateY(-6px);
+  }
+  .tc-card--tip-below:hover .tc-tooltip {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Tooltip to the LEFT of card (card on right edge) */
+  .tc-card--tip-left .tc-tooltip {
+    bottom: auto;
+    top: 50%;
+    left: auto;
+    right: calc(100% + 12px);
+    transform: translateY(-50%) translateX(6px);
+  }
+  .tc-card--tip-left:hover .tc-tooltip {
+    transform: translateY(-50%) translateX(0);
+  }
+
+  /* Tooltip to the RIGHT of card (card on left edge) */
+  .tc-card--tip-right .tc-tooltip {
+    bottom: auto;
+    top: 50%;
+    left: calc(100% + 12px);
+    transform: translateY(-50%) translateX(-6px);
+  }
+  .tc-card--tip-right:hover .tc-tooltip {
+    transform: translateY(-50%) translateX(0);
+  }
+
+  .tc-tip-title {
+    display: block;
+    font-size: 11px;
+    font-family: 'Geist Mono', monospace;
+    color: var(--color-accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .tc-tip-desc {
+    font-size: 11px;
+    font-family: 'Geist', sans-serif;
+    color: rgba(240, 237, 232, 0.8);
+    line-height: 1.55;
+    margin: 0;
+  }
+
 
   /* ─── Scroll indicator ─────────────────────────────────────────────────────── */
   .hero-scroll-indicator {
@@ -580,124 +680,95 @@ import PodBadge from '../ui/PodBadge.astro';
     font-size: 10px;
   }
 
-  /* ─── Responsive ──────────────────────────────────────────────────────────── */
+  /* ═══════════════════════════════════════════════════════════════════
+     RESPONSIVE BREAKPOINTS
+  ═══════════════════════════════════════════════════════════════════ */
 
-  /* 1100px — large laptop: shrink photo slightly */
+  /* ── 1100px: compress gap ── */
   @media (max-width: 1100px) {
-    .hero__layout { gap: clamp(24px, 4vw, 60px); }
-    .photo-wrapper  { width: 420px; height: 450px; }
-    .photo-clip,
-    .photo-ring     { width: 360px; height: 360px; }
-    .photo-ring     { top: 44px; }
-    .photo-glow     { top: 44px; width: 440px; height: 440px; }
+    .hero__layout { gap: clamp(20px, 3vw, 60px); }
     .photo-orbit--1 { width: 430px; height: 430px; top: 15px; left: calc(50% - 215px); }
-    .photo-orbit--2 { width: 402px; height: 402px; top: 29px; left: calc(50% - 201px); box-shadow: 201px 0 0 2px rgba(232,112,10,0.5); }
-    .photo-ring::before {
-      -webkit-mask: radial-gradient(circle, transparent 170px, black 172px, black 182px, transparent 184px);
-      mask: radial-gradient(circle, transparent 170px, black 172px, black 182px, transparent 184px);
-    }
+    .photo-orbit--2 { width: 402px; height: 402px; top: 29px; left: calc(50% - 201px); }
   }
 
-  /* 900px — tablet: stack vertically, photo on top */
+  /* ── 900px: single column, cluster above text ── */
   @media (max-width: 900px) {
     .hero__layout {
       grid-template-columns: 1fr;
-      grid-template-rows: auto 1fr;
-      gap: var(--space-10);
+      gap: var(--space-8);
       padding-block: var(--space-12);
+      text-align: center;
     }
     .hero__photo-side { order: -1; }
-    .hero__content { align-items: center; text-align: center; }
-    .hero-tagline { text-align: center; margin-inline: auto; }
-    .hero-ctas { justify-content: center; }
-    .hero-stats { justify-content: center; }
-    .hero-underline { margin-inline: auto; }
+    .hero__content    { align-items: center; }
+    .hero-tagline     { text-align: center; margin-inline: auto; max-width: 400px; }
+    .hero-ctas        { justify-content: center; }
+    .hero-stats       { justify-content: center; }
+    .hero-underline   { margin-inline: auto; }
 
-    /* Photo frame scale 420→300, peek 50→38 */
-    .photo-wrapper  { width: 340px; height: 370px; animation: none; }
-    .photo-clip,
-    .photo-ring     { width: 300px; height: 300px; }
-    .photo-ring     { top: 38px; }
-    .photo-glow     { top: 38px; width: 360px; height: 360px; }
-    .photo-orbit--1 { width: 354px; height: 354px; top: 11px; left: calc(50% - 177px); }
-    .photo-orbit--2 { width: 332px; height: 332px; top: 22px; left: calc(50% - 166px); box-shadow: 166px 0 0 2px rgba(232,112,10,0.5); }
-    .photo-ring::before {
-      -webkit-mask: radial-gradient(circle, transparent 142px, black 144px, black 154px, transparent 156px);
-      mask: radial-gradient(circle, transparent 142px, black 144px, black 154px, transparent 156px);
+    /* Scale the whole cluster down proportionally */
+    .photo-wrapper {
+      width: min(460px, 90vw);
+      height: 490px;
+      transform-origin: top center;
+      animation: none;
     }
-    .photo-badge { right: 6px; bottom: 14px; }
+    .photo-orbit--1 { width: 460px; height: 460px; top: 8px;  left: calc(50% - 230px); }
+    .photo-orbit--2 { width: 430px; height: 430px; top: 22px; left: calc(50% - 215px); }
+    .photo-glow     { width: 480px; height: 480px; }
   }
 
-  /* 640px — large mobile */
+  /* ── 640px: scale cluster down further ── */
   @media (max-width: 640px) {
-    .hero-stats { gap: var(--space-5); }
-    .hero-stat__value { font-size: clamp(22px, 6vw, 32px); }
-    .hero-stat__divider { height: 28px; }
+    .hero__layout { padding-block: var(--space-10); gap: var(--space-6); }
+    .hero-stats   { gap: var(--space-5); }
+    .hero-stat__value { font-size: clamp(20px, 5.5vw, 28px); }
+    .hero-stat__divider { height: 24px; }
+    .hero-tagline { font-size: clamp(13px, 3.5vw, 16px); }
 
-    /* Photo frame scale 300→240 */
-    .photo-wrapper  { width: 270px; height: 295px; }
-    .photo-clip,
-    .photo-ring     { width: 240px; height: 240px; }
-    .photo-ring     { top: 30px; }
-    .photo-glow     { top: 30px; width: 290px; height: 290px; }
-    .photo-orbit--1 { width: 284px; height: 284px; top: 8px;  left: calc(50% - 142px); }
-    .photo-orbit--2 { width: 266px; height: 266px; top: 17px; left: calc(50% - 133px); box-shadow: 133px 0 0 2px rgba(232,112,10,0.5); }
-    .photo-ring::before {
-      -webkit-mask: radial-gradient(circle, transparent 112px, black 114px, black 122px, transparent 124px);
-      mask: radial-gradient(circle, transparent 112px, black 114px, black 122px, transparent 124px);
+    /* Scale entire wrapper — cards maintain relative positions */
+    .photo-wrapper {
+      width: min(360px, 88vw);
+      height: 380px;
     }
-    .photo-badge { font-size: 10px; padding: 4px 10px 4px 7px; right: 0; bottom: 8px; }
+
+    /* Scale down orbits too */
+    .photo-orbit--1 { width: 350px; height: 350px; top: 8px;  left: calc(50% - 175px); }
+    .photo-orbit--2 { width: 326px; height: 326px; top: 20px; left: calc(50% - 163px); }
+    .photo-glow     { width: 370px; height: 370px; }
+
+    /* Scale cluster cards uniformly */
+    .tech-cluster { transform: scale(0.72); transform-origin: center center; }
+    .tc-card      { backdrop-filter: none; }  /* perf on small screens */
   }
 
-  /* 480px — mobile */
+  /* ── 480px: mobile ── */
   @media (max-width: 480px) {
-    .hero__layout { padding-block: var(--space-10); gap: var(--space-8); }
-    .hero-ctas { flex-direction: column; align-items: center; width: 100%; }
+    .hero__layout { padding-block: var(--space-8); gap: var(--space-5); }
+    .hero-ctas    { flex-direction: column; align-items: stretch; width: 100%; }
     .hero-ctas :global(a),
     .hero-ctas :global(button) { width: 100%; justify-content: center; }
-    .hero-stats { gap: var(--space-4); }
-    .hero-tagline { font-size: 14px; }
-
-    /* Scroll indicator hidden on small screens */
+    .hero-stats   { gap: var(--space-4); }
     .hero-scroll-indicator { display: none; }
+
+    .photo-wrapper  { width: min(300px, 86vw); height: 318px; }
+    .photo-orbit--1 { width: 290px; height: 290px; top: 6px;  left: calc(50% - 145px); }
+    .photo-orbit--2 { width: 270px; height: 270px; top: 18px; left: calc(50% - 135px); }
+    .photo-glow     { width: 310px; height: 310px; }
+    .tech-cluster   { transform: scale(0.6); transform-origin: center center; }
   }
 
-  /* 375px — small mobile */
+  /* ── 375px: small phone ── */
   @media (max-width: 375px) {
     .hero-stats { flex-direction: column; align-items: center; gap: var(--space-3); }
     .hero-stat__divider { display: none; }
+    .photo-wrapper  { width: min(260px, 84vw); height: 276px; }
+    .tech-cluster   { transform: scale(0.52); transform-origin: center center; }
   }
 </style>
-
-
-
 
 
 <script>
   import { initCounters } from '../../scripts/counter';
   initCounters();
-
-  // ── Photo Protection ────────────────────────────────────────────────────────
-  // Blocks right-click context menu, drag, and text-selection on the photo area.
-  // NOTE: This is a deterrent, not unbreakable — DevTools can still access cache.
-  const photoWrapper = document.querySelector('.photo-wrapper') as HTMLElement | null;
-
-  if (photoWrapper) {
-    // Block right-click context menu on photo area
-    photoWrapper.addEventListener('contextmenu', (e) => {
-      e.preventDefault();
-      return false;
-    });
-
-    // Block drag (drag-to-desktop)
-    photoWrapper.addEventListener('dragstart', (e) => {
-      e.preventDefault();
-      return false;
-    });
-
-    // Block text/element selection
-    photoWrapper.addEventListener('selectstart', (e) => {
-      e.preventDefault();
-    });
-  }
 </script>
