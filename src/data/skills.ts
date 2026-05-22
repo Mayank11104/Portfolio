@@ -23,13 +23,13 @@ export const skills: SkillDomain[] = [
   {
     domain: 'CI/CD & Automation',
     icon: '⚙️',
-    tools: ['Jenkins', 'GitHub Actions', 'Bash Scripting', 'Webhooks', 'Pipeline DSL'],
+    tools: ['Jenkins', 'GitHub Actions', 'GitLab CI', 'Bash Scripting', 'Webhooks', 'Pipeline DSL'],
     status: 'active',
   },
   {
     domain: 'Version Control',
     icon: '🌿',
-    tools: ['Git', 'GitHub', 'Branching Strategies', 'Pull Requests', 'Git Hooks'],
+    tools: ['Git', 'GitHub', 'GitLab', 'Branching Strategies', 'Pull Requests', 'Git Hooks'],
     status: 'active',
   },
   {

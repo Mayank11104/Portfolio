@@ -46,7 +46,7 @@ const {
         <h3 class="project-card__title">{title}</h3>
         <div class="project-card__links">
           {
-            github && github !== '#' && (
+            github && github !== '#' && github !== '' && (
               <a
                 href={github}
                 class="project-card__link"
@@ -106,6 +106,14 @@ const {
     gap: 0;
     padding: 0;
     overflow: hidden;
+    transition: transform var(--transition-base), border-color var(--transition-base),
+      box-shadow var(--transition-base);
+  }
+
+  .project-card:hover {
+    border-color: var(--color-accent-mid);
+    box-shadow: var(--shadow-md), 0 0 20px rgba(232, 112, 10, 0.06);
+    transform: translateY(-3px);
   }
 
   /* ── Terminal header (featured only) ── */
@@ -199,6 +207,11 @@ const {
     color: var(--color-text-secondary);
     line-height: 1.65;
     margin: 0;
+    /* Clamp to 4 lines for consistent card heights */
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .project-card__pipeline {

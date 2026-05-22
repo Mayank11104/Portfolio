@@ -88,9 +88,10 @@ button {
   padding-block: var(--section-py);
 }
 
-/* Offset for fixed nav (64px) + small breathing room */
+/* Offset for fixed nav — JS handles precise scroll positioning,
+   this is a CSS fallback for direct hash navigation */
 section[id] {
-  scroll-margin-top: 72px;
+  scroll-margin-top: 4px;
 }
 
 /* ─── Section header ─────────────────────────────────────────────────────── */

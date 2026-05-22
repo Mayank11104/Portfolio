@@ -5,8 +5,12 @@
 <header class="nav-wrapper" id="nav" role="banner">
   <nav class="nav container" aria-label="Main navigation">
     <!-- Logo -->
-    <a href="/" class="nav-logo" aria-label="Mayank Chaudhari — Home">
-      Mayank<span class="nav-logo-accent">.</span>
+    <a href="/" class="nav-logo" aria-label="Home">
+      <svg class="nav-logo-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="26" height="26" rx="6" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M8 10l4 4-4 4" stroke="var(--color-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M15 18h5" stroke="var(--color-accent)" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
     </a>
 
     <!-- Desktop links -->
@@ -141,18 +145,11 @@
   }
 
   .nav-logo {
-    font-family: 'Fraunces', serif;
-    font-weight: 300;
-    font-style: italic;
-    font-size: 22px;
+    display: flex;
+    align-items: center;
     color: var(--color-text-primary);
-    letter-spacing: -0.02em;
     flex-shrink: 0;
     transition: opacity var(--transition-fast);
-  }
-
-  .nav-logo-accent {
-    color: var(--color-accent);
   }
 
   .nav-logo:hover {
@@ -356,6 +353,55 @@
   window.addEventListener('scroll', updateNav, { passive: true });
   updateNav();
 
+  /* ─── Smooth scroll for nav links ──────────────────────────── */
+  const NAV_OFFSET = 80; // 64px nav + 16px breathing room
+
+  function smoothScrollTo(hash: string) {
+    const section = document.querySelector(hash);
+    if (!section) return;
+
+    // Force-reveal all animated elements inside the target section
+    // BEFORE measuring position. The .reveal class applies
+    // translateY(24px) which shifts getBoundingClientRect — if we
+    // measure first and reveal after, the content jumps 24px up.
+    section.querySelectorAll('.reveal, .reveal-group, .heading-wipe, .pipeline-stage, .cert-border')
+      .forEach((el) => el.classList.add('revealed'));
+
+    const scrollTarget = section.querySelector('.section-header') || section;
+    const top = scrollTarget.getBoundingClientRect().top + window.scrollY - NAV_OFFSET;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  // Desktop nav links
+  document.querySelectorAll<HTMLAnchorElement>('.nav-link').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const hash = link.getAttribute('href');
+      if (hash && hash.startsWith('#')) {
+        e.preventDefault();
+        smoothScrollTo(hash);
+        history.pushState(null, '', hash);
+      }
+    });
+  });
+
+  // Mobile nav links
+  document.querySelectorAll<HTMLAnchorElement>('.nav-mobile-link').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const hash = link.getAttribute('href');
+      if (hash && hash.startsWith('#')) {
+        e.preventDefault();
+        // Close mobile menu first
+        const hamburger = document.getElementById('nav-hamburger') as HTMLButtonElement;
+        const mobileMenu = document.getElementById('nav-mobile-menu') as HTMLElement;
+        hamburger?.setAttribute('aria-expanded', 'false');
+        mobileMenu?.setAttribute('aria-hidden', 'true');
+        // Scroll after a tiny delay so menu closes visually first
+        setTimeout(() => smoothScrollTo(hash), 150);
+        history.pushState(null, '', hash);
+      }
+    });
+  });
+
   /* ─── Active section highlight ─────────────────────────────── */
   const sections = document.querySelectorAll<HTMLElement>('section[id]');
   const navLinks = document.querySelectorAll<HTMLAnchorElement>('.nav-link');
@@ -383,13 +429,5 @@
     const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
     hamburger.setAttribute('aria-expanded', String(!isOpen));
     mobileMenu.setAttribute('aria-hidden', String(isOpen));
-  });
-
-  // Close mobile menu on link click
-  mobileMenu?.querySelectorAll('.nav-mobile-link').forEach((link) => {
-    link.addEventListener('click', () => {
-      hamburger.setAttribute('aria-expanded', 'false');
-      mobileMenu.setAttribute('aria-hidden', 'true');
-    });
   });
 </script>

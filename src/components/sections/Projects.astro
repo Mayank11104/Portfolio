@@ -60,9 +60,13 @@ const rest = projects.filter((p) => !p.featured);
 </section>
 
 <style>
+  .projects__featured {
+    margin-bottom: var(--space-8);
+  }
+
   .projects__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
     gap: var(--space-6);
     list-style: none;
     padding: 0;
@@ -76,19 +80,29 @@ const rest = projects.filter((p) => !p.featured);
     flex: 1;
   }
 
+  @media (max-width: 768px) {
+    .projects__featured {
+      margin-bottom: var(--space-6);
+    }
+    .projects__grid {
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-5);
+    }
+  }
+
   @media (max-width: 640px) {
     .projects__grid {
       gap: var(--space-4);
     }
     .projects__featured {
-      margin-bottom: var(--space-6);
+      margin-bottom: var(--space-5);
     }
   }
 
   @media (max-width: 480px) {
     .projects__grid {
       grid-template-columns: 1fr;
-      gap: var(--space-3);
+      gap: var(--space-4);
     }
   }
 </style>

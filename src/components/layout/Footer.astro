@@ -6,7 +6,13 @@ const year = new Date().getFullYear();
 <footer class="footer" role="contentinfo">
   <div class="container footer__inner">
     <div class="footer__brand">
-      <span class="footer__logo">Mayank<span style="color:var(--color-accent)">.</span></span>
+      <span class="footer__logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="26" height="26" rx="6" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M8 10l4 4-4 4" stroke="var(--color-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15 18h5" stroke="var(--color-accent)" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </span>
     </div>
 
     <nav class="footer__links" aria-label="Footer social links">
@@ -72,12 +78,9 @@ const year = new Date().getFullYear();
 
   /* ── Brand ── */
   .footer__logo {
-    font-family: 'Fraunces', serif;
-    font-weight: 300;
-    font-style: italic;
-    font-size: 28px;
-    color: var(--color-accent);
-    display: block;
+    display: flex;
+    align-items: center;
+    color: var(--color-text-primary);
     margin-bottom: var(--space-2);
   }
 
